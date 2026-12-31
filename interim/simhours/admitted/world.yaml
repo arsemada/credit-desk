@@ -1,0 +1,692 @@
+components:
+- fidelity: simulated
+  id: shop-intake-app
+  layout:
+    col: 0
+    row: 0
+  props:
+    card:
+      owner: Hanna (Engineering)
+      purpose: Captures smartphone loan applications at Addis Ababa partner shops (25/day, 12,000 ETB
+        avg principal, 12-week plans).
+      quirks:
+      - Only component that sees raw borrower form inputs, phone formatting, promo tags, shop ID, and
+        app release version before DB write.
+      - Holds no ongoing copy of what a borrower owes.
+      schedule: Per loan application (~25/day); <5 min write to Core Loan Book
+    config:
+    - - Originations
+      - 25 new loans/day (300,000 ETB/day disbursed)
+    - - Loan terms
+      - 12,000 ETB avg principal; 1,150 ETB/week (1,000 principal + 150 fee)
+    - - Copy of owed
+      - 'No'
+    label: UI APP · SHOP INTAKE
+    ports:
+    - direction: out
+      id: out
+    stat: 25 loans/day · 300k ETB/day
+    team: engineering
+  title: Shop Intake App
+  use:
+    ref: builtin/ui_app@1
+    type: builtin
+- fidelity: simulated
+  id: ethioid-verify
+  layout:
+    col: 0
+    row: 1
+  props:
+    card:
+      owner: 'EthioID Verify (steward: Hanna)'
+      purpose: External national ID verification partner called per smartphone loan application.
+      quirks:
+      - Only component holding national ID match confidence and KYC audit timestamps per application.
+      - Holds no copy of loan balances.
+      schedule: Per application (~25-30 checks/day); <30s max lag
+    config:
+    - - Partner
+      - EthioID Verify (external KYC)
+    - - Frequency
+      - Per application (~25-30/day)
+    - - Normal max lag
+      - <30 seconds
+    - - Copy of owed
+      - 'No'
+    key_version: 1
+    label: EXTERNAL API · KYC
+    ports:
+    - direction: in
+      id: in
+    stat: ~25-30 checks/day · <30s
+    team: engineering
+  title: EthioID Verify
+  use:
+    ref: builtin/external_api@1
+    type: builtin
+- fidelity: simulated
+  id: recon-matched-queue
+  layout:
+    col: 1
+    row: 1
+  props:
+    backoff: linear
+    card:
+      owner: Hanna (Engineering)
+      purpose: Holds repayment events queued for hourly matching and posting between BunaPay Wallet and
+        Core Loan Book.
+      quirks:
+      - Holds copy of borrower repayments (Recon Matched Queue); only place tracking per-payment retry
+        attempts and dead-lettered repayment events.
+      schedule: Hourly via Recon Worker; 2 hrs max lag
+    config:
+    - - Copy of owed
+      - Yes (Recon Matched Queue)
+    - - Refresh rate
+      - Hourly
+    - - Normal max lag
+      - 2 hours
+    first_id: 210000
+    label: OUTBOX · RECON QUEUE
+    max_attempts: 3
+    ports:
+    - direction: in
+      id: in
+    - direction: out
+      id: out
+    rate_per_min: 5
+    retry_after_min: 1
+    stat: ~300 repayments/day · hourly
+    team: engineering
+  title: Recon Matched Queue
+  use:
+    ref: builtin/outbox@1
+    type: builtin
+- fidelity: simulated
+  id: bunapay-wallet
+  layout:
+    col: 2
+    row: 1
+  props:
+    card:
+      owner: 'BunaPay Wallet (steward: Hanna)'
+      purpose: External mobile wallet collecting ~300 weekly repayments/day (345,000 ETB/day expected),
+        emitting webhooks + hourly CSVs, and settling daily net cash to Entoto Bank.
+      quirks:
+      - Holds external BunaPay Wallet Ledger; only component with canonical +251 payer phone numbers,
+        webhook HTTP response codes, and raw hourly CSV files.
+      schedule: Real-time webhooks + hourly CSV (90 min max lag); daily net bank settlement
+    config:
+    - - Copy of owed
+      - Yes (BunaPay Wallet Ledger)
+    - - Inbound volume
+      - ~300 repayments/day (~345,000 ETB/day expected)
+    - - Refresh & lag
+      - Webhooks + hourly CSV; 90 min max lag
+    key_version: 2
+    label: EXTERNAL API · WALLET
+    ports:
+    - direction: in
+      id: in
+    - direction: out
+      id: out
+    stat: ~300 txns/day · 345k ETB/day
+    team: engineering
+  title: BunaPay Wallet API
+  use:
+    ref: builtin/external_api@1
+    type: builtin
+- fidelity: simulated
+  id: recon-worker
+  layout:
+    col: 2
+    row: 0
+  props:
+    batch_per_min: 300
+    card:
+      owner: Hanna (Engineering)
+      purpose: Ingests BunaPay webhooks and hourly CSVs, matches repayments by borrower phone key, and
+        posts balance updates to Core Loan Book.
+      quirks:
+      - Only component observing webhook listener HTTP errors, cached API credentials, phone-matching
+        exception counts, and reconciliation run logs.
+      schedule: Event-driven webhooks + hourly reconciliation batch; 2 hrs max lag
+    config:
+    - - Copy of owed
+      - Yes (drives Recon Matched Queue & Core Loan Book updates)
+    - - Throughput
+      - ~300 repayments/day; <2 unmatched exceptions/day normally
+    - - Normal max lag
+      - 2 hours
+    label: WORKER · RECONCILIATION
+    ports:
+    - direction: in
+      id: in
+    - direction: out
+      id: out
+    source: recon-matched-queue
+    stat: hourly sync · <2 unmatched/day
+    target: bunapay-wallet
+    team: engineering
+  title: Recon Worker
+  use:
+    ref: builtin/worker@1
+    type: builtin
+- fidelity: simulated
+  id: core-loan-book
+  layout:
+    col: 3
+    row: 0
+  props:
+    card:
+      owner: Hanna (Engineering)
+      purpose: Canonical internal ledger of 2,100 open smartphone loans (13.65M ETB principal out; 1,150
+        ETB/wk = 1,000 principal + 150 fee; normal 2.5%-3.5% arrears >24 hrs).
+      quirks:
+      - Only component holding canonical borrower phone keys on file, per-loan cohort/promo billing schedules,
+        and paid/overdue status per loan.
+      schedule: Updated hourly via Recon Worker; 2 hrs max lag
+    config:
+    - - Copy of owed
+      - Yes (canonical internal loan balances & schedules)
+    - - Open book
+      - 2,100 open loans; 13.65M ETB principal out
+    - - Normal arrears
+      - 2.5%-3.5% (>24 hrs late; ~53-74 loans)
+    label: LEDGER · CORE LOAN BOOK
+    partitions: 3
+    ports:
+    - direction: in
+      id: in
+    - direction: out
+      id: out
+    rate_per_min: 10
+    retention_hours: 168
+    stat: 2,100 loans · 13.65M ETB out
+    team: engineering
+  title: Core Loan Book
+  use:
+    ref: builtin/message_log@1
+    type: builtin
+- fidelity: simulated
+  id: entoto-bank
+  layout:
+    col: 3
+    row: 1
+  props:
+    card:
+      owner: 'Entoto Bank (steward: Selam)'
+      purpose: External bank statement posting BunaPay's daily bulk net cash settlement at 07:00 EAT.
+      quirks:
+      - Only ground-truth record of actual birr deposited into Zema's bank account and bank settlement
+        reference IDs.
+      schedule: Daily bulk settlement posted at 07:00 EAT; 4 hrs max lag
+    config:
+    - - Copy of owed
+      - Yes (settled cash inflows from BunaPay)
+    - - Daily settlement
+      - ~335,000-345,000 ETB/day at 07:00 EAT
+    - - Normal max lag
+      - 4 hours
+    key_version: 1
+    label: EXTERNAL API · BANK STATEMENT
+    ports:
+    - direction: in
+      id: in
+    - direction: out
+      id: out
+    stat: ~340k ETB/day · 07:00 EAT
+    team: finance
+  title: Entoto Bank Statement
+  use:
+    ref: builtin/external_api@1
+    type: builtin
+- fidelity: simulated
+  id: collections-list
+  layout:
+    col: 4
+    row: 0
+  props:
+    card:
+      owner: Tigist (Collections Lead)
+      purpose: Nightly 02:00 EAT CSV snapshot of borrowers >24 hrs overdue for SMS/call outreach, plus
+        unmatched repayment dead-letter review.
+      quirks:
+      - Only component holding the exact 02:00 EAT collections call/SMS queue, borrower SMS reply logs,
+        and dead-lettered unmatched intake records.
+      schedule: Nightly export at 02:00 EAT; 24 hrs max lag
+    config:
+    - - Copy of owed
+      - Yes (nightly overdue snapshot >24 hrs)
+    - - Normal volume
+      - 53-74 loans (2.5%-3.5% of open book)
+    - - Normal max lag
+      - 24 hours
+    files: hourly_parquet
+    label: CSV SINK · COLLECTIONS LIST
+    ports:
+    - direction: in
+      id: in
+    - direction: out
+      id: out
+    role: sink
+    source: core-loan-book
+    stat: 53-74 overdue · 02:00 EAT
+    team: collections
+  title: Collections List CSV
+  use:
+    ref: builtin/object_store@1
+    type: builtin
+- fidelity: simulated
+  id: finance-ledger
+  layout:
+    col: 5
+    row: 0
+  props:
+    card:
+      owner: Selam (Finance Manager)
+      purpose: Daily 10:00 EAT accounting ledger reconciling Entoto Bank settled cash against Finance
+        Ledger, plus weekly loan-cohort comparison of Core Loan Book expected cash vs. Entoto Bank settled
+        cash.
+      quirks:
+      - Only component tracking multi-week expected-vs-settled cash variance, cohort receivable accruals,
+        and cumulative drift outside the normal +-25,000 ETB timing band.
+      schedule: Reconciled daily at 10:00 EAT; 1 day max lag
+    config:
+    - - Copy of owed
+      - Yes (daily accounting receivables & cash recon)
+    - - Timing band
+      - +-25,000 ETB normal expected-vs-settled float
+    - - Normal max lag
+      - 1 day
+    label: TABLE · FINANCE LEDGER
+    partitioned_by: hour
+    ports:
+    - direction: in
+      id: in
+    - direction: out
+      id: out
+    source: collections-list
+    stat: daily 10:00 EAT · +-25k ETB band
+    team: finance
+  title: Finance Ledger
+  use:
+    ref: builtin/table@1
+    type: builtin
+- fidelity: simulated
+  id: owners-dashboard
+  layout:
+    col: 6
+    row: 0
+  props:
+    card:
+      owner: Biruk (Owner)
+      purpose: Twice-daily executive health dashboard (10:30 & 17:00 EAT), refreshed from Finance Ledger
+        after its 10:00 EAT daily close to summarize open loans, principal out, overdue %, and daily cash
+        vs. expected.
+      quirks:
+      - Reads from Finance Ledger after the 10:00 EAT daily close (incorporating the 02:00 EAT Collections
+        overdue snapshot and 07:00 EAT Entoto Bank settlement); hides raw webhook logs, unmatched queues,
+        and cohort-level fee breakdowns.
+      schedule: Refreshed daily at 10:30 & 17:00 EAT from Finance Ledger (post-10:00 close); 12 hrs max
+        lag
+    config:
+    - - Copy of owed
+      - Yes (executive portfolio rollup from Finance Ledger)
+    - - Refresh schedule
+      - 10:30 & 17:00 EAT (after 10:00 EAT Finance Ledger close)
+    - - Normal KPIs
+      - 2,100 loans; 13.65M ETB out; 2.5%-3.5% overdue
+    - - Normal max lag
+      - 12 hours
+    label: DASHBOARD · OWNER HEALTH
+    metric: repayments_posted
+    ports:
+    - direction: in
+      id: in
+    ratio_bp: 10000
+    source: finance-ledger
+    stat: 10:30 & 17:00 EAT · 2.5-3.5% arrears
+    team: executive
+  title: Owner's Health Dashboard
+  use:
+    ref: builtin/dashboard@1
+    type: builtin
+- fidelity: simulated
+  id: zema-pages
+  layout:
+    col: 6
+    row: 1
+  props:
+    card:
+      owner: Biruk (Owner)
+      purpose: 'Zema Device Credit world reference pages: ''How we lend'' and ''Who and what is outside''.'
+    pages:
+      how_we_lend:
+        text: |-
+          # How We Lend — Zema Device Credit
+
+          Zema Device Credit (Addis Ababa) finances used/entry-level smartphones on 12-week instalment plans. Funded by short-term working capital with no remote device-lock/MDM, Zema caps terms at 12 weeks (vs. 12–15 month plans) to limit default risk and recycle cash faster.
+
+          ## Core Numbers
+          - Originations: 25 new loans/day, 12,000 ETB avg principal (300,000 ETB/day disbursed)
+          - Payments: 1,150 ETB/week (1,000 principal + 150 fee; first due 7 days post-origination)
+          - Open book: 2,100 open loans; 13.65M ETB principal out on loan
+          - Daily collections: ~300 repayments/day (345,000 ETB/day expected)
+          - Normal arrears: 2.5%–3.5% of open loans (>24 hrs late; ~53–74 loans)
+
+          ## Copies of What a Borrower Owes
+          | Copy | Owner | Refresh Rate | Max Lag |
+          |---|---|---|---|
+          | Core Loan Book | Engineering | Hourly (via Recon Worker) | 2 hrs |
+          | BunaPay Wallet Ledger | External (BunaPay) | Hourly CSV + webhooks | 90 min |
+          | Entoto Bank Statement | External (Entoto Bank) | Daily 07:00 EAT | 4 hrs |
+          | Recon Matched Queue | Engineering | Hourly | 2 hrs |
+          | Collections List | Collections | Nightly 02:00 EAT CSV | 24 hrs |
+          | Finance Ledger | Finance | Daily 10:00 EAT | 1 day |
+          | Owner's Health Dashboard | Owner | Daily 10:30 & 17:00 EAT (from Finance Ledger) | 12 hrs |
+        title: How we lend
+        updated: '2026-12-30'
+      who_and_what_is_outside:
+        text: |-
+          # Who Runs It & What Is Outside
+
+          ## People
+          - **Biruk (Owner):** Monitors portfolio health via Owner's Health Dashboard (10:30 & 17:00 EAT).
+          - **Tigist (Collections Lead):** Uses the 02:00 EAT Collections List CSV and SMS logs to chase late borrowers.
+          - **Hanna (Engineer):** Maintains Core Loan Book and Recon Worker pipelines.
+          - **Selam (Finance Manager):** Reconciles Entoto Bank Statement against Finance Ledger daily at 10:00 EAT, and compares Core Loan Book expected cash against Entoto Bank settled cash weekly by loan cohort.
+
+          ## External Companies
+          - **EthioID Verify:** Runs ID checks per application (<30s turnaround).
+          - **BunaPay Wallet:** Collects payments, sends webhooks + hourly CSVs, and settles net cash daily.
+          - **Entoto Bank:** Posts bulk daily settlement from BunaPay at 07:00 EAT.
+
+          ## Real-Lender Gaps (Outside Scenarios)
+          - **No automated two-way reversal API:** Scenarios cannot show instant automated refunds or wallet chargeback loops.
+          - **No credit bureau reporting:** Scenarios cannot show external credit-score contagion or cross-lender default visibility.
+          - **No device-lock / MDM integration:** Scenarios cannot show remote phone lockouts or wrongful-lock customer disputes.
+          - **No independent internal audit team:** Scenarios cannot show formal audit sign-offs or external regulatory inspections.
+        title: Who and what is outside
+        updated: '2026-12-30'
+  title: Zema Reference Pages
+  use:
+    hash: sha256:51a161564999c5d4b60f39674cd5a586512fe6997bbb0e56eb8c543635e6f772
+    id: software/policy-docs
+    type: component
+    version: 1.0.0
+connectors:
+- from:
+    component: shop-intake-app
+    port: out
+  id: c-intake-ethioid
+  kind: query
+  protocol: rest
+  to:
+    component: ethioid-verify
+    port: in
+- from:
+    component: shop-intake-app
+    port: out
+  id: c-intake-loanbook
+  kind: query
+  protocol: rest
+  to:
+    component: core-loan-book
+    port: in
+- from:
+    component: bunapay-wallet
+    port: out
+  id: c-bunapay-queue
+  kind: stream
+  protocol: webhook
+  to:
+    component: recon-matched-queue
+    port: in
+- from:
+    component: recon-matched-queue
+    port: out
+  id: c-queue-recon
+  kind: stream
+  protocol: sqs
+  to:
+    component: recon-worker
+    port: in
+- from:
+    component: recon-worker
+    port: out
+  id: c-recon-bunapay
+  kind: query
+  protocol: rest
+  to:
+    component: bunapay-wallet
+    port: in
+- from:
+    component: recon-worker
+    port: out
+  id: c-recon-loanbook
+  kind: batch
+  protocol: sql
+  to:
+    component: core-loan-book
+    port: in
+- from:
+    component: bunapay-wallet
+    port: out
+  id: c-bunapay-entoto
+  kind: batch
+  protocol: file
+  to:
+    component: entoto-bank
+    port: in
+- from:
+    component: core-loan-book
+    port: out
+  id: c-loanbook-collections
+  kind: batch
+  protocol: file
+  to:
+    component: collections-list
+    port: in
+- from:
+    component: collections-list
+    port: out
+  id: c-collections-finance
+  kind: batch
+  protocol: sql
+  to:
+    component: finance-ledger
+    port: in
+- from:
+    component: entoto-bank
+    port: out
+  id: c-entoto-finance
+  kind: batch
+  protocol: file
+  to:
+    component: finance-ledger
+    port: in
+- from:
+    component: finance-ledger
+    port: out
+  id: c-finance-dashboard
+  kind: query
+  protocol: sql
+  to:
+    component: owners-dashboard
+    port: in
+context:
+  company: Zema Device Credit
+  connections:
+  - frequency: Per application (~25-30/day)
+    from: shop-intake-app
+    id: c-intake-ethioid
+    normal_max_lag: <30 sec
+    payload: Borrower ID & application -> KYC pass/fail
+    to: ethioid-verify
+  - frequency: Per approved loan (~25/day)
+    from: shop-intake-app
+    id: c-intake-loanbook
+    normal_max_lag: <5 min
+    payload: Approved loan contract (borrower phone, 12,000 ETB avg principal, 12-wk schedule, promo code)
+    to: core-loan-book
+  - frequency: Event-driven (~300/day) + hourly CSV
+    from: bunapay-wallet
+    id: c-bunapay-queue
+    normal_max_lag: 90 min
+    payload: Payment events (E.164 phone, amount, txn ID, timestamp) & hourly CSV dump
+    to: recon-matched-queue
+  - frequency: Continuous / hourly batch
+    from: recon-matched-queue
+    id: c-queue-recon
+    normal_max_lag: 2 hrs
+    payload: Queued BunaPay payment events for phone-key matching
+    to: recon-worker
+  - frequency: Hourly / per webhook sync
+    from: recon-worker
+    id: c-recon-bunapay
+    normal_max_lag: 90 min
+    payload: BunaPay API verification & hourly CSV reconciliation pulls
+    to: bunapay-wallet
+  - frequency: Hourly
+    from: recon-worker
+    id: c-recon-loanbook
+    normal_max_lag: 2 hrs
+    payload: Matched repayment postings updating borrower loan balance & paid status
+    to: core-loan-book
+  - frequency: Daily (posts 07:00 EAT)
+    from: bunapay-wallet
+    id: c-bunapay-entoto
+    normal_max_lag: 4 hrs
+    payload: Bulk net daily cash settlement transfer (~335k-345k ETB/day)
+    to: entoto-bank
+  - frequency: Daily 02:00 EAT
+    from: core-loan-book
+    id: c-loanbook-collections
+    normal_max_lag: 24 hrs
+    payload: Nightly CSV export of loans >24 hrs past weekly due date
+    to: collections-list
+  - frequency: Daily 10:00 EAT
+    from: collections-list
+    id: c-collections-finance
+    normal_max_lag: 1 day
+    payload: Contract expected repayments, principal/fee accruals, and posted balances
+    to: finance-ledger
+  - frequency: Daily 10:00 EAT
+    from: entoto-bank
+    id: c-entoto-finance
+    normal_max_lag: 1 day
+    payload: Settled daily cash inflow for bank-to-book reconciliation
+    to: finance-ledger
+  - frequency: Twice daily (10:30 & 17:00 EAT, after 10:00 EAT Finance Ledger close)
+    from: finance-ledger
+    id: c-finance-dashboard
+    normal_max_lag: 12 hrs
+    payload: Aggregated KPIs from closed Finance Ledger (2,100 open loans, 13.65M ETB out, overdue %,
+      daily cash vs. expected)
+    to: owners-dashboard
+  location: Addis Ababa, Ethiopia
+  pages:
+    how_we_lend: |-
+      # How We Lend — Zema Device Credit
+
+      Zema Device Credit (Addis Ababa) finances used/entry-level smartphones on 12-week instalment plans. Funded by short-term working capital with no remote device-lock/MDM, Zema caps terms at 12 weeks (vs. 12–15 month plans) to limit default risk and recycle cash faster.
+
+      ## Core Numbers
+      - Originations: 25 new loans/day, 12,000 ETB avg principal (300,000 ETB/day disbursed)
+      - Payments: 1,150 ETB/week (1,000 principal + 150 fee; first due 7 days post-origination)
+      - Open book: 2,100 open loans; 13.65M ETB principal out on loan
+      - Daily collections: ~300 repayments/day (345,000 ETB/day expected)
+      - Normal arrears: 2.5%–3.5% of open loans (>24 hrs late; ~53–74 loans)
+
+      ## Copies of What a Borrower Owes
+      | Copy | Owner | Refresh Rate | Max Lag |
+      |---|---|---|---|
+      | Core Loan Book | Engineering | Hourly (via Recon Worker) | 2 hrs |
+      | BunaPay Wallet Ledger | External (BunaPay) | Hourly CSV + webhooks | 90 min |
+      | Entoto Bank Statement | External (Entoto Bank) | Daily 07:00 EAT | 4 hrs |
+      | Recon Matched Queue | Engineering | Hourly | 2 hrs |
+      | Collections List | Collections | Nightly 02:00 EAT CSV | 24 hrs |
+      | Finance Ledger | Finance | Daily 10:00 EAT | 1 day |
+      | Owner's Health Dashboard | Owner | Daily 10:30 & 17:00 EAT (from Finance Ledger) | 12 hrs |
+    who_and_what_is_outside: |-
+      # Who Runs It & What Is Outside
+
+      ## People
+      - **Biruk (Owner):** Monitors portfolio health via Owner's Health Dashboard (10:30 & 17:00 EAT).
+      - **Tigist (Collections Lead):** Uses the 02:00 EAT Collections List CSV and SMS logs to chase late borrowers.
+      - **Hanna (Engineer):** Maintains Core Loan Book and Recon Worker pipelines.
+      - **Selam (Finance Manager):** Reconciles Entoto Bank Statement against Finance Ledger daily at 10:00 EAT, and compares Core Loan Book expected cash against Entoto Bank settled cash weekly by loan cohort.
+
+      ## External Companies
+      - **EthioID Verify:** Runs ID checks per application (<30s turnaround).
+      - **BunaPay Wallet:** Collects payments, sends webhooks + hourly CSVs, and settles net cash daily.
+      - **Entoto Bank:** Posts bulk daily settlement from BunaPay at 07:00 EAT.
+
+      ## Real-Lender Gaps (Outside Scenarios)
+      - **No automated two-way reversal API:** Scenarios cannot show instant automated refunds or wallet chargeback loops.
+      - **No credit bureau reporting:** Scenarios cannot show external credit-score contagion or cross-lender default visibility.
+      - **No device-lock / MDM integration:** Scenarios cannot show remote phone lockouts or wrongful-lock customer disputes.
+      - **No independent internal audit team:** Scenarios cannot show formal audit sign-offs or external regulatory inspections.
+  people:
+  - id: biruk
+    name: Biruk
+    owns:
+    - owners-dashboard
+    - zema-pages
+    role: Owner
+    sees: Owner's Health Dashboard (10:30 & 17:00 EAT, refreshed from 10:00 EAT Finance Ledger)
+    wrong_belief: If the Owner's Health Dashboard shows overdue % spiking, borrowers have genuinely stopped
+      paying and we must freeze new shop disbursements immediately.
+  - id: tigist
+    name: Tigist
+    owns:
+    - collections-list
+    role: Collections Lead
+    sees: 02:00 EAT Collections List CSV & SMS logs
+    wrong_belief: Everyone on the 02:00 EAT Collections List is genuinely >24 hours unpaid; if a borrower
+      replies 'I already paid,' they are stalling.
+  - id: hanna
+    name: Hanna
+    owns:
+    - shop-intake-app
+    - core-loan-book
+    - recon-worker
+    - recon-matched-queue
+    - ethioid-verify
+    - bunapay-wallet
+    role: Engineer
+    sees: Core Loan Book, Recon Worker, Recon Matched Queue, Shop Intake App logs
+    wrong_belief: If Recon Worker's process is up and Core Loan Book writes aren't throwing 500 crashes,
+      payments are flowing cleanly and partners don't break payloads without warning.
+  - id: selam
+    name: Selam
+    owns:
+    - finance-ledger
+    - entoto-bank
+    role: Finance Manager
+    sees: Entoto Bank Statement (07:00 EAT), Finance Ledger (10:00 EAT), and weekly Core Loan Book vs.
+      Entoto Bank cohort expected-vs-settled cash comparison
+    wrong_belief: As long as daily bank cash is within the normal +-25,000 ETB timing band and overdue
+      % looks healthy, small discrepancies are harmless BunaPay settlement float that will self-correct.
+description: 'Zema Device Credit (Addis Ababa) finances used/entry-level smartphones on 12-week instalment
+  plans (capped at 12 weeks instead of 12-15 months because Zema uses short-term working capital and has
+  no remote device-lock/MDM: 25 new loans/day, 12,000 ETB avg principal, 300,000 ETB/day disbursed, 1,150
+  ETB/week = 1,000 principal + 150 fee, first payment due 7 days post-origination, 2,100 open loans, 13.65M
+  ETB principal out, ~300 repayments/day = 345,000 ETB/day expected, 2.5%-3.5% normal arrears >24 hrs).
+  People: Biruk (Owner, reads Owner''s Health Dashboard at 10:30 & 17:00 EAT after 10:00 EAT Finance Ledger
+  close), Tigist (Collections Lead, reads 02:00 EAT Collections List CSV & SMS logs), Hanna (Engineer,
+  maintains Shop Intake App, Core Loan Book, Recon Matched Queue, and Recon Worker), Selam (Finance Manager,
+  reconciles Entoto Bank Statement vs. Finance Ledger daily at 10:00 EAT and compares Core Loan Book expected
+  cash against Entoto Bank settled cash weekly by loan cohort). External partners: EthioID Verify, BunaPay
+  Wallet, Entoto Bank. Reference pages ''How we lend'' and ''Who and what is outside'' are stored in zema-pages
+  and world.context.pages.'
+domain:
+  hash: sha256:246520f664faaf9df0463c8f28451aed8ef621440ec10497fe865cee4ba52a39
+  id: software
+  version: 1.2.0
+id: software/zema-device-credit
+people: []
+schema: world.v3
+title: Zema Device Credit
+version: 1.0.2
