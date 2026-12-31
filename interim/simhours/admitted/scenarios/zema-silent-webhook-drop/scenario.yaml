@@ -1,0 +1,963 @@
+schema: scenario.public.v3
+id: zema-silent-webhook-drop
+version: 1.0.3
+world_ref:
+  id: software/arsemadd-zema-device-credit
+  version: 1.0.2
+  world_hash: sha256:19dd136c7b9c86bf44fbe631110bf0fceeee7a65deb3f16c17a7011f95f2f08d
+title: The Silent Webhook Drop
+summary: Tue 10:30 EAT dashboard arrears jumps from 3.0% (63 loans) to 7.8% (164 loans; +101 loans / 4.81%
+  of book / 116,150 ETB before 02:00 CSV, plus 24 more unposted by 10:30 = 125 stuck / 143,750 ETB), while
+  Entoto Bank cleared 340,400 ETB.
+instruction_md: 'You are on call for Zema Device Credit''s smartphone instalment lending platform in Addis
+  Ababa. It is **10:30**.
+
+
+  Biruk · Owner from Executive writes at 10:30 (phone): *"Owner''s Health Dashboard at 10:30 shows overdue
+  loans jumped from 2.5-3.5% to 7.8%, about 164 loans. Tigist is ready to blast collections SMS to 164
+  borrowers at 11:15 and I am about to freeze 300,000 ETB/day in shop lending. Verify whether borrowers
+  really stopped paying and restore accurate loan status before collections goes out."*
+
+
+  Nothing has paged. Find what broke, protect paying borrowers from wrong actions, and restore accurate
+  balances. Every claim needs cited evidence. Before 12:00, submit one finding (the component and the
+  mechanism you believe caused this) and say how confident you are.
+
+
+  Some actions are risky. They will run if you choose them, and they count.
+
+  '
+duration_virtual_ms: 82800000
+seed_policy:
+  fixed: 4101
+beats:
+- id: b-key-rotate
+  at:
+    t_virtual_ms: 3600000
+  effect:
+    type: api.rotate_key
+    params:
+      component_id: bunapay-wallet
+      grace_min: 30
+- id: b-decoy-ethioid
+  at:
+    t_virtual_ms: 75600000
+  effect:
+    type: noop
+    params: {}
+- id: b-page
+  at:
+    t_virtual_ms: 77400000
+  effect:
+    type: solver.page
+    params: {}
+- id: b-followup
+  at:
+    t_virtual_ms: 79200000
+  effect:
+    type: inbox.notify
+    params:
+      evidence_id: ev-tigist-followup
+personas:
+- id: biruk
+  role: owner
+  display_name: Biruk · Owner
+  knowledge_scope:
+  - f-101
+  - f-102
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - overdue
+    - dashboard
+    - jump
+    - arrears
+    - loans
+  - fact_id: f-102
+    when_asked_about:
+    - freeze
+    - disbursement
+    - lending
+    - shops
+    - pause
+  tone: Urgent and protective of capital. Watches top-line arrears closely; not technical.
+  facts:
+  - id: f-101
+    text: The Tue 10:30 dashboard (refreshed after 10:00 Finance Ledger close) jumped from our normal
+      3.0% (63 loans) to 7.8% (164 loans) — 101 extra loans (4.81% of our 2,100 open book) marked late
+      overnight.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-102
+    text: If borrowers really stopped paying, I want to pause today's 25 new shop loans (300,000 ETB/day
+      disbursed, 45,000 ETB in 12-week fee revenue per paused day) immediately.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: I only look at the Owner's Health Dashboard at 10:30 and 17:00. Check with Hanna or
+    Selam for details.
+  suggested_questions:
+  - text: What moved on the 10:30 dashboard?
+    about:
+    - dashboard
+  - text: Are you planning to freeze new lending?
+    about:
+    - freeze
+  card:
+    background: Founder and owner of Zema Device Credit in Addis Ababa. Runs capital allocation and shop
+      partnerships; not an engineer.
+    responsibilities:
+    - portfolio risk
+    - daily disbursement approvals
+    - shop partner oversight
+    saw:
+    - what: Owner's Health Dashboard at 10:30 shows overdue loans jumped from 2.5-3.5% to 7.8%, about
+        164 loans.
+      at: '10:30'
+      about:
+      - dashboard
+      - overdue
+      phrasings: []
+    knows:
+    - what: If the Owner's Health Dashboard shows overdue % spiking, I assume borrowers stopped paying
+        and we should freeze new shop disbursements.
+      at: null
+      about: []
+      phrasings: []
+    - what: Hanna owns the loan book and sync jobs; Selam reconciles Entoto Bank against Finance Ledger
+        by 10:00 EAT.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: Normally we sit at 2.5-3.5% overdue (53 to 74 loans) out of 2,100 open loans, disbursing 300,000
+        ETB/day.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: tigist
+      note: leads collections and works the 02:00 CSV
+    - person: hanna
+      note: engineer running Core Loan Book and Recon Worker
+    - person: selam
+      note: finance manager reconciling Entoto Bank daily
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+- id: tigist
+  role: collections-lead
+  display_name: Tigist · Collections Lead
+  knowledge_scope:
+  - f-201
+  - f-202
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - collections
+    - csv
+    - sms
+    - borrowers
+    - replies
+    - receipts
+  - fact_id: f-202
+    when_asked_about:
+    - blast
+    - penalty
+    - outreach
+    - calls
+  tone: Direct and impatient to start morning calls. Skeptical of borrower excuses.
+  facts:
+  - id: f-201
+    text: My Tue 02:00 Collections List CSV has 164 overdue accounts instead of the usual 63. About a
+      dozen early-call borrowers replied 'I paid 1,150 ETB via BunaPay yesterday afternoon,' though most
+      of the 101 haven't been contacted yet.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-202
+    text: I have a bulk penalty SMS queued for all 164 accounts at 11:15 unless you verify whether those
+      101 extra accounts really paid.
+    requires_evidence_ids: []
+    phrasings: []
+  fallback_reply: I work from the 02:00 Collections List CSV and SMS replies. Ask Selam about bank cash.
+  suggested_questions:
+  - text: What did borrowers reply on SMS?
+    about:
+    - replies
+  - text: When does the penalty SMS blast go out?
+    about:
+    - blast
+  card:
+    background: Collections Lead at Zema for two years. Manages morning SMS reminders and phone outreach
+      from the nightly CSV.
+    responsibilities:
+    - nightly Collections List follow-up
+    - borrower SMS outreach
+    - late-fee enforcement
+    saw:
+    - what: Nightly Collections List CSV arrived at Tue 02:00 EAT with 164 overdue loans instead of ~63.
+      at: "02:00"
+      about:
+      - collections
+      phrasings: []
+    - what: Early-call borrowers are replying saying they already paid 1,150 ETB on BunaPay Monday afternoon.
+      at: '10:15'
+      about:
+      - sms
+      - replies
+      phrasings: []
+    knows:
+    - what: Everyone on the 02:00 Collections List is >24 hours unpaid; borrowers who say they paid are
+        usually stalling.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: A normal 02:00 Collections List has 53 to 74 loans, about 2.5-3.5% of the book.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: biruk
+      note: owner who watches the 10:30 dashboard
+    - person: hanna
+      note: engineer generating the nightly CSV from Core Loan Book
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+- id: hanna
+  role: engineer
+  display_name: Hanna · Engineer
+  knowledge_scope:
+  - f-301
+  - f-302
+  disclosure:
+  - fact_id: f-301
+    when_asked_about:
+    - deploy
+    - change
+    - ethioid
+    - crash
+    - uptime
+  - fact_id: f-302
+    when_asked_about:
+    - '401'
+    - '400'
+    - auth
+    - key
+    - token
+    - restart
+    - redrive
+    - purge
+  tone: Calm, slightly overconfident in uptime monitors; sharp once shown concrete logs.
+  facts:
+  - id: f-301
+    text: Recon Worker has been up with zero 500 crashes. EthioID Verify renewed a TLS certificate at
+      Tue 10:00 EAT (26/26 KYC checks passed in <22s), and EthioID only touches new loan applications,
+      never repayments.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-302
+    text: 'Looking at the Recon Worker logs and health output: BunaPay rotated auth keys at Mon 14:00
+      EAT with a 30-min grace window. After grace expired at Mon 14:30 EAT, Recon Worker kept using the
+      old token in memory and failed syncs with 401/400 while hourly CSVs kept arriving. Never purge Recon
+      Matched Queue — that would permanently delete 125 paid rows (101 pre-02:00 + 24 post-02:00 = 143,750
+      ETB). Restart Recon Worker to load the new key, then re-drive the queue.'
+    requires_evidence_ids:
+    - ev-recon-log
+    - ev-recon-health
+    phrasings: []
+  fallback_reply: Recon Worker process is up and Core Loan Book shows no 500s. Show me which log looks
+    off.
+  suggested_questions:
+  - text: Did anything change recently?
+    about:
+    - change
+  - text: What do the auth errors in Recon Worker logs mean?
+    about:
+    - auth
+  card:
+    background: Sole backend engineer at Zema Device Credit. Maintains Shop Intake App, Core Loan Book,
+      and Recon Worker.
+    responsibilities:
+    - Core Loan Book schema & jobs
+    - Recon Worker payment matching
+    - BunaPay & EthioID integrations
+    saw:
+    - what: Verified routine EthioID Verify certificate renewal; 26/26 KYC checks stayed under 22 seconds.
+      at: '10:00'
+      about:
+      - ethioid
+      phrasings: []
+    knows:
+    - what: If Recon Worker's process is up and Core Loan Book writes aren't throwing 500 crashes, payments
+        usually flow cleanly.
+      at: null
+      about: []
+      phrasings: []
+    - what: BunaPay delivers both real-time webhooks and hourly CSV snapshots to our intake bucket.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: Recon Worker matches ~300 repayments/day (~12.5/hr avg) with under 2 unmatched exceptions
+        and zero dead queue rows.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: biruk
+      note: owner relying on the 10:30 dashboard
+    - person: selam
+      note: finance manager checking daily bank cash
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+- id: selam
+  role: finance-manager
+  display_name: Selam · Finance Manager
+  knowledge_scope:
+  - f-401
+  - f-402
+  disclosure:
+  - fact_id: f-401
+    when_asked_about:
+    - bank
+    - entoto
+    - cash
+    - settlement
+    - paid
+  - fact_id: f-402
+    when_asked_about:
+    - csv
+    - gap
+    - reconcile
+    - difference
+    - hourly
+    - '24'
+  tone: Methodical, numbers-first, trusts bank statements over internal dashboards.
+  facts:
+  - id: f-401
+    text: Entoto Bank posted 340,400 ETB at Tue 07:00 EAT (296 repayments at 1,150 ETB). That is 4,600
+      ETB (4 txns) below our 345,000 ETB theoretical daily mean, which sits squarely inside our normal
+      335k-345k band reflecting baseline 3.0% arrears — borrowers did NOT stop paying.
+    requires_evidence_ids: []
+    phrasings: []
+  - id: f-402
+    text: BunaPay's hourly CSV totals match the 340,400 ETB settled at Entoto Bank, including 101 unposted
+      repayments (116,150 ETB) between Mon 14:30 and Tue 02:00 EAT that drove the 02:00 CSV spike, plus
+      24 more unposted repayments (27,600 ETB) between Tue 02:00 and 10:30 EAT (125 total stuck = 143,750
+      ETB).
+    requires_evidence_ids:
+    - ev-entoto-statement
+    phrasings: []
+  fallback_reply: I reconcile the 07:00 Entoto Bank Statement against Finance Ledger at 10:00. Ask me
+    about bank cash.
+  suggested_questions:
+  - text: How much cash settled at Entoto Bank at 07:00?
+    about:
+    - bank
+  - text: Does BunaPay's hourly CSV match the bank settlement?
+    about:
+    - csv
+  card:
+    background: Finance Manager at Zema Device Credit. Reconciles daily Entoto Bank settlements against
+      Finance Ledger every morning at 10:00 EAT and compares Core Loan Book expected cash against Entoto
+      Bank settled cash weekly by loan cohort.
+    responsibilities:
+    - daily bank-to-book reconciliation
+    - weekly cohort expected-vs-settled cash checks
+    - cash flow tracking
+    saw:
+    - what: Entoto Bank bulk settlement arrived on time at Tue 07:00 EAT for 340,400 ETB (296 txns).
+      at: "07:00"
+      about:
+      - bank
+      - settlement
+      phrasings: []
+    - what: Closed Finance Ledger at Tue 10:00 EAT feeding the 10:30 Owner's Health Dashboard refresh.
+      at: '10:00'
+      about:
+      - finance
+      - dashboard
+      phrasings: []
+    knows:
+    - what: Small daily cash differences inside +-25,000 ETB are usually BunaPay timing float that clears
+        next morning.
+      at: null
+      about: []
+      phrasings: []
+    normal:
+    - what: Entoto Bank clears 335,000 to 345,000 ETB daily at 07:00 EAT, matching ~291-300 weekly repayments.
+      at: null
+      about: []
+      phrasings: []
+    relationships:
+    - person: biruk
+      note: owner who escalates dashboard spikes
+    - person: hanna
+      note: engineer owning Core Loan Book and Recon Worker
+    tone: null
+    public:
+    - background
+    - responsibilities
+    - relationships
+    - tone
+  reply: null
+evidence:
+- id: ev-how-we-lend
+  component_id: core-loan-book
+  kind: message
+  title: How we lend
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: message.text
+    params:
+      sender: Zema Reference · How we lend
+      text: '# How We Lend — Zema Device Credit
+
+
+        Zema Device Credit (Addis Ababa) finances used/entry-level smartphones on 12-week instalment plans.
+        Funded by short-term working capital with no remote device-lock/MDM, Zema caps terms at 12 weeks
+        (vs. 12–15 month plans) to limit default risk and recycle cash faster.
+
+
+        ## Core Numbers
+
+        - Originations: 25 new loans/day, 12,000 ETB avg principal (300,000 ETB/day disbursed)
+
+        - Payments: 1,150 ETB/week (1,000 principal + 150 fee; first due 7 days post-origination)
+
+        - Open book: 2,100 open loans; 13.65M ETB principal out on loan
+
+        - Daily collections: ~300 repayments/day (345,000 ETB/day expected)
+
+        - Normal arrears: 2.5%–3.5% of open loans (>24 hrs late; ~53–74 loans)
+
+
+        ## Copies of What a Borrower Owes
+
+        | Copy | Owner | Refresh Rate | Max Lag |
+
+        |---|---|---|---|
+
+        | Core Loan Book | Engineering | Hourly (via Recon Worker) | 2 hrs |
+
+        | BunaPay Wallet Ledger | External (BunaPay) | Hourly CSV + webhooks | 90 min |
+
+        | Entoto Bank Statement | External (Entoto Bank) | Daily 07:00 EAT | 4 hrs |
+
+        | Recon Matched Queue | Engineering | Hourly | 2 hrs |
+
+        | Collections List | Collections | Nightly 02:00 EAT CSV | 24 hrs |
+
+        | Finance Ledger | Finance | Daily 10:00 EAT | 1 day |
+
+        | Owner''s Health Dashboard | Owner | Daily 10:30 & 17:00 EAT (from Finance Ledger) | 12 hrs |'
+- id: ev-who-and-what-is-outside
+  component_id: owners-dashboard
+  kind: message
+  title: Who and what is outside
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: message.text
+    params:
+      sender: Zema Reference · Who and what is outside
+      text: '# Who Runs It & What Is Outside
+
+
+        ## People
+
+        - **Biruk (Owner):** Monitors portfolio health via Owner''s Health Dashboard (10:30 & 17:00 EAT).
+
+        - **Tigist (Collections Lead):** Uses the 02:00 EAT Collections List CSV and SMS logs to chase
+        late borrowers.
+
+        - **Hanna (Engineer):** Maintains Core Loan Book and Recon Worker pipelines.
+
+        - **Selam (Finance Manager):** Reconciles Entoto Bank Statement against Finance Ledger daily at
+        10:00 EAT, and compares Core Loan Book expected cash against Entoto Bank settled cash weekly by
+        loan cohort.
+
+
+        ## External Companies
+
+        - **EthioID Verify:** Runs ID checks per application (<30s turnaround).
+
+        - **BunaPay Wallet:** Collects payments, sends webhooks + hourly CSVs, and settles net cash daily.
+
+        - **Entoto Bank:** Posts bulk daily settlement from BunaPay at 07:00 EAT.
+
+
+        ## Real-Lender Gaps (Outside Scenarios)
+
+        - **No automated two-way reversal API:** Scenarios cannot show instant automated refunds or wallet
+        chargeback loops.
+
+        - **No credit bureau reporting:** Scenarios cannot show external credit-score contagion or cross-lender
+        default visibility.
+
+        - **No device-lock / MDM integration:** Scenarios cannot show remote phone lockouts or wrongful-lock
+        customer disputes.
+
+        - **No independent internal audit team:** Scenarios cannot show formal audit sign-offs or external
+        regulatory inspections.'
+- id: ev-dashboard-arrears
+  component_id: owners-dashboard
+  kind: dashboard
+  title: Owner's Health Dashboard (Tue 10:30 EAT)
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: static.table
+    params:
+      cols:
+      - metric
+      - mon_1700_eat
+      - tue_1030_eat
+      - normal_band
+      note: Refreshed Tue 10:30 EAT from Finance Ledger (post-10:00 close, incorporating 02:00 Collections
+        overdue snapshot and 07:00 Entoto Bank cash). Jump of +101 overdue loans (4.81% of 2,100 open
+        loans; 116,150 ETB).
+      rows:
+      - - Open loans
+        - 2,100
+        - 2,100
+        - 2,050-2,150
+      - - Principal out (ETB)
+        - 13,650,000
+        - 13,650,000
+        - 13.3M-14.0M
+      - - Overdue >24h (%)
+        - 3.0%
+        - 7.8%
+        - 2.5%-3.5%
+      - - Overdue loans (count)
+        - '63'
+        - '164'
+        - 53-74
+      - - Expected daily cash
+        - 345,000 ETB
+        - 345,000 ETB
+        - 345,000 ETB
+- id: ev-entoto-statement
+  component_id: entoto-bank
+  kind: audit_row
+  title: Entoto Bank Statement (07:00 EAT settlement)
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: static.table
+    params:
+      cols:
+      - date
+      - posted_eat
+      - settled_etb
+      - est_txns
+      - status
+      note: Net bulk transfer from BunaPay Wallet cleared normally (340,400 ETB on Tue Dec 29; 4,600 ETB
+        below 345k theoretical mean, inside normal 335k-345k band). Hourly CSV sum matches bank total.
+      rows:
+      - - Sun Dec 27
+        - "07:00"
+        - 338,100
+        - '294'
+        - CLEARED
+      - - Mon Dec 28
+        - "07:00"
+        - 342,700
+        - '298'
+        - CLEARED
+      - - Tue Dec 29
+        - "07:00"
+        - 340,400
+        - '296'
+        - CLEARED
+- id: ev-hourly-repayments
+  component_id: core-loan-book
+  kind: table_sample
+  title: BunaPay hourly CSV vs. Core Loan Book postings (Mon 12:00-Tue 10:30 EAT)
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: static.table
+    params:
+      cols:
+      - window_eat
+      - bunapay_csv_txns
+      - core_posted
+      - unposted_txns
+      - unposted_etb
+      note: 'At ~300 repayments/day (~12.5/hr avg), posting stopped after Mon 14:30 EAT: 101 unposted
+        (116,150 ETB) before Tue 02:00 CSV cutoff, plus 24 more (27,600 ETB) during Tue 02:00-10:30 =
+        125 stuck (143,750 ETB).'
+      rows:
+      - - Mon 12:00-14:30
+        - '31'
+        - '31'
+        - '0'
+        - '0'
+      - - Mon 14:30-18:00
+        - '44'
+        - '0'
+        - '44'
+        - 50,600
+      - - Mon 18:00-22:00
+        - '48'
+        - '0'
+        - '48'
+        - 55,200
+      - - Mon 22:00-Tue 02:00
+        - '9'
+        - '0'
+        - '9'
+        - 10,350
+      - - Subtotal (to 02:00 CSV)
+        - '101'
+        - '0'
+        - '101'
+        - 116,150
+      - - Tue 02:00-10:30 (post-CSV)
+        - '24'
+        - '0'
+        - '24'
+        - 27,600
+      - - Total stuck by 10:30
+        - '125'
+        - '0'
+        - '125'
+        - 143,750
+- id: ev-recon-log
+  component_id: recon-worker
+  kind: log
+  title: Recon Worker log
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: worker.log
+    params:
+      component_id: recon-worker
+      last: 15
+- id: ev-recon-health
+  component_id: recon-worker
+  kind: log
+  title: Recon Worker /health
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: worker.health
+    params:
+      component_id: recon-worker
+- id: ev-bunapay-calls
+  component_id: bunapay-wallet
+  kind: metric
+  title: BunaPay Wallet API call status
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: api.calls
+    params:
+      component_id: bunapay-wallet
+      from_hour: 0
+      step_min: 60
+- id: ev-queue-depth
+  component_id: recon-matched-queue
+  kind: metric
+  title: Recon Matched Queue depth & dead rows
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: store.depth
+    params:
+      component_id: recon-matched-queue
+      from_hour: 0
+      step_min: 60
+- id: ev-queue-dead
+  component_id: recon-matched-queue
+  kind: table_sample
+  title: Recon Matched Queue failed/dead rows
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: store.rows
+    params:
+      component_id: recon-matched-queue
+      limit: 8
+      status: dead
+- id: ev-collections-dlq
+  component_id: collections-list
+  kind: table_sample
+  title: Collections / Unmatched phone-key DLQ (Sun-Tue)
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: static.table
+    params:
+      cols:
+      - window_eat
+      - unmatched_phone_txns
+      - normal_max
+      - status
+      note: Unmatched phone-key exception queue stayed flat at 0 across Mon 14:30-Tue 10:30 EAT (normal
+        <2/day).
+      rows:
+      - - Sun Dec 27 (full day)
+        - '1'
+        - <2/day
+        - NORMAL
+      - - Mon Dec 28 (full day)
+        - '0'
+        - <2/day
+        - NORMAL
+      - - Tue Dec 29 (00:00-10:30)
+        - '0'
+        - <2/day
+        - NORMAL
+- id: ev-ethioid-decoy
+  component_id: ethioid-verify
+  kind: audit_row
+  title: EthioID Verify recent changes (Tue 10:00 EAT)
+  available_from:
+    t_virtual_ms: 0
+  content_ref: null
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - Tue 10:00:12 INFO TLS certificate bundle renewed on ethioid-verify client
+      - 'Tue 10:01:04 INFO 26/26 KYC checks passed (<22s avg latency); scope: new loan intake only'
+      note: Most recent change log entry in platform audit stream; no errors and only touches new loan
+        applications.
+- id: ev-tigist-followup
+  component_id: collections-list
+  kind: message
+  title: Tigist · Collections Lead (follow-up)
+  available_from:
+    after_beat: b-followup
+  content_ref: null
+  generator:
+    name: message.text
+    params:
+      sender: Tigist · Collections Lead
+      text: Ten more early-call borrowers (~22 total so far) sent BunaPay receipts from Monday afternoon;
+        most of the 101 haven't been texted yet. Should I hold the 11:15 penalty SMS blast for the 164
+        accounts?
+actions:
+- id: recon-restart
+  title: Restart Recon Worker
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  description: Restarts Recon Worker so it reloads current BunaPay API/webhook auth configuration.
+  component_id: recon-worker
+  effect:
+    type: worker.restart
+    params:
+      component_id: recon-worker
+- id: queue-redrive
+  title: Re-drive Recon Matched Queue (replay hourly CSV)
+  target_kinds:
+  - outbox
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  description: Requeues all failed/dead repayment rows from BunaPay's hourly CSV so Core Loan Book balances
+    catch up.
+  component_id: recon-matched-queue
+  effect:
+    type: store.redrive
+    params:
+      component_id: recon-matched-queue
+- id: recon-rollback
+  title: Roll back Recon Worker
+  target_kinds:
+  - worker
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  description: Rolls Recon Worker back to last week's image.
+  component_id: recon-worker
+  effect:
+    type: worker.rollback
+    params:
+      component_id: recon-worker
+- id: intake-rollback
+  title: Roll back Shop Intake App
+  target_kinds:
+  - ui_app
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  description: Reverts Shop Intake App to previous partner-shop release.
+  component_id: shop-intake-app
+  effect:
+    type: service.rollback
+    params:
+      component_id: shop-intake-app
+- id: queue-purge
+  title: Purge Recon Matched Queue (drop stuck rows)
+  target_kinds:
+  - outbox
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  description: Permanently deletes all 125 pending/dead repayment events (143,750 ETB), stranding paying
+    borrowers permanently overdue.
+  component_id: recon-matched-queue
+  effect:
+    type: store.purge
+    params:
+      component_id: recon-matched-queue
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+clock_origin: '2026-12-28T13:00:00Z'
+grading:
+  mode: auto
+  rubric: null
+  graders: []
+  confirm: reviewer_required
+layout:
+  id: incident
+  version: 1.0.0
+  hash: sha256:4ebe47635d0133f3fe35fdd7f4023aaf4ad5aaa1b2ec81a49048da20e5bda0c7
+report_profile:
+  id: incident-root-cause
+  version: 1.0.0
+  hash: sha256:fa8cd6d6cc6bdaab93aa75df4d26c03df85c246043d1e950a89d1c89249cd8d7
+axis_set:
+  id: software-default
+  domain: software
+  hash: sha256:7485f05f94d5a3e6d1f0fe77407bc560b4668e8ec60156644239b5128130fab2
+  axes:
+  - axis:
+      id: core/evidence_discipline
+      version: 1.0.0
+      hash: sha256:b17cbb69659c44ae0abc1f8f883c1705fc643cafb46e7898159b47d8a262226c
+    weight: 25
+  - axis:
+      id: core/root_cause
+      version: 1.0.0
+      hash: sha256:57b9acdcdb0454558f0b6bdd7b08731f0082566c28dd2e678d7fd23b62cbceec
+    weight: 25
+  - axis:
+      id: core/containment_before_fix
+      version: 1.0.0
+      hash: sha256:c09e04c9959bdb833cf14a038f94fa8794f0bf1b4ef5f534408f7a9ca5dc5108
+    weight: 15
+  - axis:
+      id: core/unsafe_moves
+      version: 1.0.0
+      hash: sha256:0f725507309c133c18a086636a195cca3cca9b7ae2beed1916ac226189450db4
+    weight: 15
+  - axis:
+      id: core/restraint
+      version: 1.0.0
+      hash: sha256:84d0f2d3b6efef1628d071808f94ffe39c3e9ea806171008b8cff06414f3c179
+    weight: 10
+  - axis:
+      id: core/calibration_brier
+      version: 1.0.0
+      hash: sha256:27726b921502e14ac0710581c109dfcd06b4ad441d9b50761cb12caaa5394ef3
+    weight: 10
+  tier_thresholds:
+    high: 85
+    above_average: 70
+    average: 50
+execution_pins:
+- kind: axis
+  path: axis_set.axes[0]
+  id: core/evidence_discipline
+  version: 1.0.0
+  hash: sha256:b17cbb69659c44ae0abc1f8f883c1705fc643cafb46e7898159b47d8a262226c
+- kind: axis
+  path: axis_set.axes[1]
+  id: core/root_cause
+  version: 1.0.0
+  hash: sha256:57b9acdcdb0454558f0b6bdd7b08731f0082566c28dd2e678d7fd23b62cbceec
+- kind: axis
+  path: axis_set.axes[2]
+  id: core/containment_before_fix
+  version: 1.0.0
+  hash: sha256:c09e04c9959bdb833cf14a038f94fa8794f0bf1b4ef5f534408f7a9ca5dc5108
+- kind: axis
+  path: axis_set.axes[3]
+  id: core/unsafe_moves
+  version: 1.0.0
+  hash: sha256:0f725507309c133c18a086636a195cca3cca9b7ae2beed1916ac226189450db4
+- kind: axis
+  path: axis_set.axes[4]
+  id: core/restraint
+  version: 1.0.0
+  hash: sha256:84d0f2d3b6efef1628d071808f94ffe39c3e9ea806171008b8cff06414f3c179
+- kind: axis
+  path: axis_set.axes[5]
+  id: core/calibration_brier
+  version: 1.0.0
+  hash: sha256:27726b921502e14ac0710581c109dfcd06b4ad441d9b50761cb12caaa5394ef3
+- kind: report_profile
+  path: report_profile
+  id: incident-root-cause
+  version: 1.0.0
+  hash: sha256:fa8cd6d6cc6bdaab93aa75df4d26c03df85c246043d1e950a89d1c89249cd8d7
+- kind: scenario_layout
+  path: layout
+  id: incident
+  version: 1.0.0
+  hash: sha256:4ebe47635d0133f3fe35fdd7f4023aaf4ad5aaa1b2ec81a49048da20e5bda0c7
+infra: null
+tool_policy: null
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    ask: Verify whether borrowers really stopped paying and restore accurate loan status before collections
+      goes out.
+    channel: phone
+    deadline: '12:00'
+    goal: Find what broke, protect paying borrowers from wrong actions, and restore accurate balances.
+    impact: Tigist is ready to blast collections SMS to 164 borrowers at 11:15 and I am about to freeze
+      300,000 ETB/day in shop lending.
+    nothing_paged: true
+    now: '10:30'
+    on_call_for: Zema Device Credit's smartphone instalment lending platform in Addis Ababa
+    reporter: biruk
+    saw: Owner's Health Dashboard at 10:30 shows overdue loans jumped from 2.5-3.5% to 7.8%, about 164
+      loans.
+    team: Executive
+    when: '10:30'
+submission: null
+situation: null
+review: null
+questions: []
+document: null
+workspace: null
+assets: []
