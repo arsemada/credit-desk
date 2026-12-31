@@ -1,10 +1,10 @@
 # Who Runs It & What Is Outside
 
 ## People
-- **Biruk (Owner):** Monitors portfolio health via Owner's Health Dashboard (08:00 & 17:00 EAT).
+- **Biruk (Owner):** Monitors portfolio health via Owner's Health Dashboard (10:30 & 17:00 EAT).
 - **Tigist (Collections Lead):** Uses the 02:00 EAT Collections List CSV and SMS logs to chase late borrowers.
 - **Hanna (Engineer):** Maintains Core Loan Book and Recon Worker pipelines.
-- **Selam (Finance Manager):** Reconciles Entoto Bank Statement against Finance Ledger daily at 10:00 EAT.
+- **Selam (Finance Manager):** Reconciles Entoto Bank Statement against Finance Ledger daily at 10:00 EAT, and compares Core Loan Book expected cash against Entoto Bank settled cash weekly by loan cohort.
 
 ## External Companies
 - **EthioID Verify:** Runs ID checks per application (<30s turnaround).
