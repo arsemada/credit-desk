@@ -1,0 +1,73 @@
+{
+  "assignment": {
+    "id": "98a7d46e-4240-491c-9100-33a9f439ec03",
+    "title": "TRP2 Week 4 Interim: The Lender That Lost Track",
+    "domain_id": "software",
+    "due_at": "2026-12-30T20:00:00+00:00",
+    "green": true,
+    "can_submit": true,
+    "submissions_left": 1,
+    "next_step": "project_submit"
+  },
+  "world": {
+    "id": "software/arsemadd-zema-device-credit",
+    "version": "1.0.2",
+    "title": "Zema Device Credit",
+    "domain": "software",
+    "components": 11,
+    "hash": "sha256:19dd136c7b9c86bf44fbe631110bf0fceeee7a65deb3f16c17a7011f95f2f08d",
+    "compiles": true,
+    "file": "interim/simhours/admitted/world.yaml"
+  },
+  "scenarios": [
+    {
+      "sent_id": "zema-silent-webhook-drop",
+      "stored_id": "arsemadd-zema-silent-webhook-drop",
+      "title": "The Silent Webhook Drop",
+      "version": "1.0.3",
+      "hash": "sha256:ebcae11c8fca87d556872904dfc25c93af37ddee8c70e7b3733d42d84bda2032",
+      "admission_status": "passed",
+      "admitted": true,
+      "sealed_complete": true,
+      "check_job_id": "9b8ef2bf-ffe7-4bca-8c09-157935903eb5",
+      "report_id": "01a2c850-6666-71f9-a8fc-d586455fd941",
+      "public_file": "interim/simhours/admitted/scenarios/zema-silent-webhook-drop/scenario.yaml"
+    },
+    {
+      "sent_id": "zema-wrong-phone-mapping",
+      "stored_id": "arsemadd-zema-wrong-phone-mapping",
+      "title": "The Wrong Phone Number Mapping",
+      "version": "1.0.2",
+      "hash": "sha256:51917f6a0e4c88c99744bfa3bd4475f1a2dbf6d8e772e2e1d225c53a2b83d4c9",
+      "admission_status": "passed",
+      "admitted": true,
+      "sealed_complete": true,
+      "check_job_id": "e9ac5dba-354b-47e3-8a84-a38ba2b76bcc",
+      "report_id": "01a2c84d-fd1a-7695-a294-0c1db6c2df12",
+      "public_file": "interim/simhours/admitted/scenarios/zema-wrong-phone-mapping/scenario.yaml"
+    },
+    {
+      "sent_id": "zema-slow-fee-rounding-leak",
+      "stored_id": "arsemadd-zema-slow-fee-rounding-leak",
+      "title": "The Slow Fee-Rounding Leak",
+      "version": "1.0.2",
+      "hash": "sha256:56772c6a1bc43fb5a467efc76bb3f9e9a2cd9182dbca7d73dfcefb0f7299fa30",
+      "admission_status": "passed",
+      "admitted": true,
+      "sealed_complete": true,
+      "check_job_id": "c780648d-3604-45eb-bfe9-70daabdeeaca",
+      "report_id": "01a2c855-11df-726e-acea-fb317d89c529",
+      "public_file": "interim/simhours/admitted/scenarios/zema-slow-fee-rounding-leak/scenario.yaml"
+    }
+  ],
+  "checklist": {
+    "world.compiles": true,
+    "world.in_domain": true,
+    "world.owners_on_every_node": true,
+    "world.has_observability": true,
+    "world.min_components": "11 of 8",
+    "scenarios.min_admitted": "3 of 3",
+    "scenarios.sealed_complete": "3 of 3"
+  },
+  "note": "Only public scenario definitions and admission metadata are saved in this repository. Sealed halves (sealed.yaml and rubric.yaml) remain stored exclusively on the Sim Hours platform."
+}
