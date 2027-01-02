@@ -1,91 +1,76 @@
 # System Design — Credit Desk Operator
 
-This document describes the operator that actually runs Debre Selam Bank’s 10-borrower, 13-week desk. Amounts are thousand birr. The live contract is `operator@1.1.0`.
+The program that played the graded runs is `src/credit_desk`, started as `python -m credit_desk.relay`. Contract: `operator@1.1.0`. Graded Run 1 used the rule policy and the guardrails only. The optional LLM advisor was not configured, and Sim Hours recorded that the run used no model gateway.
 
-## 1. `operator@1.1.0` interface
+## 1. Parts and their jobs
 
-The operator answers five Sim Hours tools:
+| Part | Job on the desk | Took part in Graded Run 1 |
+|---|---|---|
+| Relay worker | Receives each weekly tick and returns the answer | Yes |
+| Operator session | Opens the desk, keeps weekly memory, writes `runs/<id>/` | Yes |
+| Desk client | Calls the nine credit tools and unwraps `{ok, data.response}` | Yes |
+| Rule policy | Reads records, proposes limits, outlooks, visits, security | Yes |
+| Guardrail engine | Blocks a limit the desk may not give | Yes, as the last check |
+| Optional LLM advisor | May propose limits if keys are set | No |
 
-| Tool | Role |
-|---|---|
-| `describe` | Name, version, `contract: operator@1.1.0`, `capabilities: ["turns"]` |
-| `start_session` | Opens a session, stores the world URL and bearer token, starts run logging |
-| `deliver` | Handles one weekly tick (`CD-W01` … `CD-W13`) or `CD-END` |
-| `status` | Returns session state |
-| `stop` | Ends the session and clears the in-memory token |
+The relay uses two HTTP clients: one long-polls the inbox, the other sends the reply. A tick that arrives twice is answered from cache.
 
-`deliver` is idempotent on `(session_id, tick)`. A duplicate tick returns the cached public answer. The public `deliver` body is `event_id`, `status`, and `summary`.
+## 2. What each part sees, and what is kept out
 
-Two transports exist:
+**Rule policy — weekly context, kept small**
 
-- HTTP / MCP Streamable HTTP on port 8010 (`GET /health`, `POST /mcp`)
-- Sim Hours Relay (`python -m credit_desk.relay`) for NAT. The poll client and the reply/ack client are separate so a long poll cannot block `endpoint_reply`.
+| Enters context | Source | Size kept |
+|---|---|---|
+| Funds, unallocated, cap, ten borrower rows | `credit_read_desk` | Current week only |
+| File notes, sector, group, last year’s value | `credit_read_file` | One cached note per borrower |
+| New statement rows | `credit_read_statement` | Weeks not already stored |
+| Visit text | `credit_send_officer` | Two visits a week |
+| Handbook and closed files | `credit_read_page` | Read once, then cached |
+| Oil index | `market` page | Current week’s page |
 
-Desk payloads arrive as `{ok, data: {response: ...}}`. `unwrap_desk_payload` peels that envelope before memory is updated.
+Kept out of the policy: raw HTTP envelopes, bearer tokens, Langfuse keys, the full statement history after it has been summarised, and any other quarter’s borrower IDs.
 
-## 2. Tick pipeline
+**Guardrail engine**
 
-Each weekly tick is deterministic Python. An optional LLM advisor can propose limits, but every proposal still passes the same guardrails.
+Sees only the proposed limit, current drawn, current limit, funds, group members, and the tick key. It does not see file prose, visit notes, or outlooks. A refused move is logged and is not sent to the desk.
 
-1. Read `credit_read_desk`. On Week 1, `desk_not_open` triggers `credit_open_desk` and a retry.
-2. On weeks 2, 6, and 10, file `credit_file_outlook` immediately, before slower reads. The payload is `chances`: borrower id → integer percent 0–100.
-3. Read `handbook` and `closed-files` once, then cache them. Read `market` every week.
-4. Read each borrower file once. Read only statement weeks not already stored.
-5. Send at most two credit officers.
-6. Propose limit changes from the rule policy, then pass each change through `GuardrailEngine`.
-7. Call `credit_set_limit` with a strict Python `int` limit, borrower id, and reason.
-8. Register security on at most one clearly failing name, and never on Week 1.
+**Optional LLM advisor**
 
-`CD-END` reads the desk again, records who stopped trading, and writes `runs/<run_id>/session_summary.json`.
+If enabled, it would see a compact JSON snapshot: week, funds, caps, market summary, and borrower memory. It would not see tokens or the raw tool log. Every proposal would still pass the guardrails. It did not run on the graded quarter.
 
-A tick budget of about 18 seconds keeps the Sim Hours answer inside the deadline. Outlook weeks reserve a few seconds so filing still happens if a later read is slow.
+**Relay and operator**
 
-## 3. Weekly memory
+See Sim Hours session metadata and the tick id. They do not choose limits.
 
-`SessionState` keeps compact cross-week facts only:
+## 3. What the desk remembers
 
-- funds, unallocated, NBE SBB/87 cap
-- per borrower: limit, drawn, peak drawn, opening limit, status, weeks over limit, suppliers waiting, security, group, file notes, officer notes, last trim week
-- cached handbook / closed-files / market text
-- outlooks filed on weeks 2, 6, and 10
+`SessionState` carries a promise or a doubt across weeks without keeping the whole history:
+
+- last limit, drawn, peak drawn, opening limit
+- weeks over limit, suppliers waiting, security, stopped flag
+- cached file note and officer notes
+- last trim week, so a school, coffee, or oil name is not cut twice
 - harsh-step weeks
-- processed ticks and stopped-trading ids
+- outlooks already filed
+- processed ticks, so a duplicate delivery is not worked twice
 
-Memory is filled from live desk reads and tool results. It is not filled from unverified guesses.
+Memory is filled from tool results. It is not filled from an unverified guess.
 
-## 4. Rule policy
+## 4. Weekly path
 
-The current policy in `src/credit_desk/policy.py` does the following:
+1. Read the desk. On Week 1, reopen if the books are not ready.
+2. On weeks 2, 6, and 10, file integer `chances` before slower reads.
+3. Read pages, files, and new statement weeks.
+4. Send at most two officers.
+5. Propose limits from the rules.
+6. Pass every proposal through funds, NBE SBB/87, and harsh-cut checks.
+7. Send `credit_set_limit` with an integer limit and a reason.
+8. Register security on at most one clearly failing name, never on Week 1.
 
-- Freeze a stressed name at its current limit. Do not cut it to `drawn`, and do not raise it.
-- Treat specific warning phrases as stress. Bare `"wash"` is not a warning, so `"washed coffee"` is not a wash-trade hit.
-- Keep school, coffee, and edible-oil accounts at or above `max(0.80 * opening_limit, drawn)`. Do not trim the same seasonal name twice.
-- When the book is over funds, trim idle headroom in this order: low-utilization non-seasonal names first; then other non-seasonal names down to `max(drawn * 1.25, drawn + 1000)`; then seasonal names down to the 80% floor.
-- Raise a healthy name only when leftover unallocated funds allow it.
-- Allow at most one harsh step in any rolling four weeks. A harsh step is registering security, or cutting a limit below drawn and more than 3% under the old limit.
-- Do not raise any limit while unallocated funds are negative.
+`CD-END` reads the desk again and writes `session_summary.json`.
 
-## 5. Deterministic guardrails
+## 5. What the agent may not do alone
 
-`GuardrailEngine` is pure Python and runs before every `credit_set_limit`:
+The operator may not raise a limit while unallocated funds are negative, breach the cap on that week’s desk page, cut below drawn without the harsh-cut rule, send a float limit, skip an outlook week, or work the same tick twice. Those refusals sit in `guardrails.py` and in the tests, outside any model.
 
-1. Harsh-cut / step-size check
-2. NBE SBB/87 single-borrower and connected-group cap, read from that run’s desk page
-3. Funds cap: `sum(max(limit, drawn)) <= funds`
-4. Tick idempotency
-
-A refused check is recorded on the tick and is not sent to the desk.
-
-## 6. Run artifacts and tests
-
-Each run writes under `runs/<run_id>/`:
-
-- `tool_log.jsonl` — desk tool calls and results
-- `weekly_log.jsonl` — per-tick actions, limits, funds, unallocated
-- `pages/` — handbook, closed-files, and weekly market text
-- `desk_tool_schemas.json` — live tool schemas
-- `session_summary.json` — written on `CD-END`
-
-`tests/` covers guardrails, the `operator@1.1.0` contract, tracing/export, and Practice Run regressions. Last recorded result: **37 passed**.
-
-Langfuse SDK v5 tracing is optional. If the Langfuse keys are omitted, tracing stays off and the operator still runs.
+A run or a test shows the checks: `tests/test_guardrails.py` stops an over-funds raise, an NBE group breach, and an unauthorised harsh cut, and it shows a duplicate tick executed once. Graded Run 1 logged 0 guardrail interventions; the tests are the evidence that a forbidden move would have been stopped.
