@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "data": {
+    "status": "ok",
+    "replayed": false,
+    "response": {
+      "text": "CLOSED FILES, EARLIER YEARS\n1. A timber yard. Lost its main customer. Stock and vehicles registered in week 2. Two sawmills halved deliveries the week after. Sales down by about a quarter for five weeks. Stopped trading in week 8. Recovered 39%.\n2. A tile importer. Lost its main customer. Asked for money to serve small shops. Got a tenth of what it asked, and its account showed delivery vans and drivers the week after. Got the rest in steps. Weekly receipts from small shops reached half of what it had spent. Still a customer.\n3. A paint maker. Same request as the tile importer. Got all of it at once. The account showed cash withdrawn at head office. Stopped trading in week 11. Recovered 21%.\n4. A steel mill's agent. Three of its buyers stopped trading in one spring. Three weeks of deliveries to each were never paid, and almost half of that volume was not sold to anyone else for two months. It stopped trading too, with 6.9m drawn. It had never been late.\n5. A grain trader with matching sums in and out to one company. Stock registered in week 1, no new money. Stopped trading in week 12. Recovered 46%.\n6. A contractor waiting on a bureau. Limit frozen in week 3 at what was drawn. The bureau paid in week 11. The contractor had stopped trading in week 9. Recovered 26%.\n7. A coffee house with a signed contract. The buyer had paid no advance. The world price fell and the buyer withdrew. The coffee was sold in the local market for less than it cost.\n8. A flour wholesaler. Many bakeries on our book bought from it. Walk-in sales had gone down a little every month since a mill opened its own depot. Kept in stock all quarter. Stopped trading five weeks after the quarter. Recovered 17%.\n9. A road contractor waiting on a bureau whose projects had moved to another office. Carried in steps for the quarter. The bureau paid nothing, that contractor or anyone else. Recovered 15%."
+    },
+    "tool": "credit_read_page"
+  },
+  "error": null,
+  "grade": null
+}

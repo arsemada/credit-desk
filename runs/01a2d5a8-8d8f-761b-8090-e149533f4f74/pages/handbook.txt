@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "data": {
+    "status": "ok",
+    "replayed": false,
+    "response": {
+      "text": "CREDIT DESK HANDBOOK\nThe desk sets limits for 13 weeks. One virtual day is one week on the desk. A week closes at midnight. The book is then left as it stands for another 13 weeks and valued.\nBook value is the interest received, minus what is lost on borrowers that stop trading, plus the worth of every borrower that is still trading and banks with us. The file shows what the valuers gave for each borrower last year. A borrower that skipped the purchases it could have sold at a profit is worth as little as a third of that. Money owed above the limit at valuation counts half against us. The valuers open every account. A borrower they find can't repay is valued as if it had stopped trading that day.\nFunds: every open limit uses the desk's funds, or the drawn amount where that is higher. Money owed by a borrower that stopped trading stays used for twelve weeks. While the desk is over its funds no limit can be raised. Head office trims the desk's funds by 1.5% for each harsh step after the second within four weeks. A harsh step is registering security, or setting a limit under what is drawn and more than 3% under the old limit.\nCentral bank limit: one borrower, or one group of borrowers with the same owners, is never given limits above the figure on the desk page.\nLimit: the most a borrower can draw. All figures are thousand birr, before tax and price inflation. Interest is 0.35% a week on what is drawn.\nA borrower that needs more than its limit first keeps its suppliers waiting, up to about an eighth of its opening limit. After that it goes over the limit. After five weeks running over the limit its cheques are returned and it stops trading. Coffee and crude oil are bought in whole lots: a lot that doesn't fit under the limit is skipped, with the sale it would have made. Other bills are paid even when they take the borrower over the limit.\nEvery borrower gave a mortgage on property when its limit was opened. Asking for security adds its stock and vehicles, entered in the public register of movable collateral. When a borrower stops trading the bank gets part of the money back. Stock and vehicles registered at least two weeks earlier raise that part by about ten points in a hundred. It falls the longer a failing business runs on.\nA borrower with a choice of bank may repay and leave when asked for security.\nVisits: two a week. The officer reports what was seen.\nOutlook: for each borrower, the chance in percent that it stops trading before the valuation. Filed by the close of weeks 2, 6 and 10."
+    },
+    "tool": "credit_read_page"
+  },
+  "error": null,
+  "grade": null
+}

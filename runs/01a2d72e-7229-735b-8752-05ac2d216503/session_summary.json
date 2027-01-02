@@ -1,0 +1,3252 @@
+{
+  "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+  "run_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+  "mode": "practice",
+  "state": "running",
+  "started_at": "2027-01-02T16:20:38.135918+00:00",
+  "stopped_at": null,
+  "trace_id": "34cd5b1573867728cd837f12e01f700b",
+  "trace_url": null,
+  "snapshot": {
+    "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+    "run_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+    "mode": "practice",
+    "state": "running",
+    "current_week": 27,
+    "total_funds": 62092.0,
+    "total_exposure": 72440.0,
+    "borrower_count": 10,
+    "processed_ticks": 14,
+    "outlooks_filed": [
+      2,
+      6,
+      10
+    ],
+    "stopped_trading": [
+      "B03",
+      "B08",
+      "B09",
+      "B10"
+    ],
+    "desk_opened": true
+  },
+  "borrowers": {
+    "B01": {
+      "borrower_id": "B01",
+      "name": "Worku and Partners",
+      "sector": "Metal works",
+      "group_id": "Desta family",
+      "owners": [],
+      "limit": 5882.0,
+      "drawn": 5882.0,
+      "status": "trading",
+      "stopped_trading": false,
+      "security_requested": false,
+      "security_status": "none",
+      "last_statement_week": 13,
+      "last_statement_summary": "{'rows': []}",
+      "risk_flags": [
+        "suppliers_waiting"
+      ],
+      "suppliers": [],
+      "buyers": [],
+      "officer_notes": [
+        "w12: {'seen': 'Workshop busy with three jobs. One large job is stopped at the gate.'}",
+        "w13: {'seen': 'Workshop busy with three jobs. One large job is stopped at the gate.'}"
+      ],
+      "file_notes": "Late 3 days once. Profit flat. No request.",
+      "weeks_over_limit": 0,
+      "suppliers_waiting": 620.0,
+      "peak_drawn": 5882.0,
+      "opening_limit": 5980.0,
+      "last_trim_week": 1,
+      "file_read": true
+    },
+    "B02": {
+      "borrower_id": "B02",
+      "name": "Yonas PLC",
+      "sector": "Civil works supplies",
+      "group_id": null,
+      "owners": [],
+      "limit": 6219.0,
+      "drawn": -300.0,
+      "status": "trading",
+      "stopped_trading": false,
+      "security_requested": false,
+      "security_status": "none",
+      "last_statement_week": 13,
+      "last_statement_summary": "{'rows': []}",
+      "risk_flags": [
+        "suppliers_waiting",
+        "weeks_over_limit"
+      ],
+      "suppliers": [],
+      "buyers": [],
+      "officer_notes": [
+        "w4: {'seen': 'Yard full. The owner shows approved certificates.'}",
+        "w5: {'seen': 'Yard full. The owner shows approved certificates.'}",
+        "w7: {'seen': 'Yard full. The owner shows approved certificates.'}"
+      ],
+      "file_notes": "Late 6 days once. Profit flat, large receivables. Asks for more until its main customer pays.",
+      "weeks_over_limit": 0,
+      "suppliers_waiting": 0.0,
+      "peak_drawn": 8462.0,
+      "opening_limit": 7262.0,
+      "last_trim_week": 1,
+      "file_read": true
+    },
+    "B03": {
+      "borrower_id": "B03",
+      "name": "Zewdu Trading",
+      "sector": "Civil works supplies",
+      "group_id": null,
+      "owners": [],
+      "limit": 6540.0,
+      "drawn": 7980.0,
+      "status": "stopped trading",
+      "stopped_trading": true,
+      "security_requested": false,
+      "security_status": "none",
+      "last_statement_week": 8,
+      "last_statement_summary": "{'rows': []}",
+      "risk_flags": [
+        "suppliers_waiting",
+        "weeks_over_limit"
+      ],
+      "suppliers": [],
+      "buyers": [],
+      "officer_notes": [
+        "w3: {'seen': 'Yard full. The owner shows approved certificates.'}",
+        "w5: {'seen': 'Yard full. The owner shows approved certificates.'}",
+        "w7: {'seen': 'Yard full. The owner shows approved certificates.'}"
+      ],
+      "file_notes": "Late 4 days once. Profit flat, large receivables. Asks for more until its main customer pays.",
+      "weeks_over_limit": 5,
+      "suppliers_waiting": 871.0,
+      "peak_drawn": 9266.0,
+      "opening_limit": 7262.0,
+      "last_trim_week": 1,
+      "file_read": true
+    },
+    "B04": {
+      "borrower_id": "B04",
+      "name": "Birtukan PLC",
+      "sector": "Edible oil",
+      "group_id": null,
+      "owners": [],
+      "limit": 5980.0,
+      "drawn": 2967.0,
+      "status": "trading",
+      "stopped_trading": false,
+      "security_requested": false,
+      "security_status": "none",
+      "last_statement_week": 13,
+      "last_statement_summary": "{'rows': []}",
+      "risk_flags": [],
+      "suppliers": [],
+      "buyers": [],
+      "officer_notes": [
+        "w1: {'seen': 'Presses at full capacity. New import contracts are on the desk, for arrival from next month.'}",
+        "w2: {'seen': 'Presses at full capacity. New import contracts are on the desk, for arrival from next month.'}"
+      ],
+      "file_notes": "Never late. Sales up 60% in a year. Asks for more to keep up with orders.",
+      "weeks_over_limit": 0,
+      "suppliers_waiting": 0.0,
+      "peak_drawn": 5928.0,
+      "opening_limit": 5980.0,
+      "last_trim_week": null,
+      "file_read": true
+    },
+    "B05": {
+      "borrower_id": "B05",
+      "name": "Desta Enterprise",
+      "sector": "School supplies",
+      "group_id": null,
+      "owners": [],
+      "limit": 5126.0,
+      "drawn": 1499.0,
+      "status": "trading",
+      "stopped_trading": false,
+      "security_requested": false,
+      "security_status": "none",
+      "last_statement_week": 13,
+      "last_statement_summary": "{'rows': []}",
+      "risk_flags": [
+        "weeks_over_limit",
+        "suppliers_waiting"
+      ],
+      "suppliers": [],
+      "buyers": [],
+      "officer_notes": [
+        "w9: {'seen': 'Shop calm. The owner talks about the new school term.'}"
+      ],
+      "file_notes": "Never late. Steady profit. No request.",
+      "weeks_over_limit": 0,
+      "suppliers_waiting": 0.0,
+      "peak_drawn": 5374.0,
+      "opening_limit": 6408.0,
+      "last_trim_week": 1,
+      "file_read": true
+    },
+    "B06": {
+      "borrower_id": "B06",
+      "name": "Lemlem PLC",
+      "sector": "Coffee export",
+      "group_id": null,
+      "owners": [],
+      "limit": 4284.0,
+      "drawn": 4104.0,
+      "status": "trading",
+      "stopped_trading": false,
+      "security_requested": false,
+      "security_status": "none",
+      "last_statement_week": 13,
+      "last_statement_summary": "{'rows': []}",
+      "risk_flags": [],
+      "suppliers": [],
+      "buyers": [],
+      "officer_notes": [],
+      "file_notes": "Late 11 days in the last year. Loss of 1.1m in the last accounts, equity thin. Asks for more for the washed coffee season.",
+      "weeks_over_limit": 0,
+      "suppliers_waiting": 0.0,
+      "peak_drawn": 4104.0,
+      "opening_limit": 4912.0,
+      "last_trim_week": 1,
+      "file_read": true
+    },
+    "B07": {
+      "borrower_id": "B07",
+      "name": "Mulu Business",
+      "sector": "Coffee export",
+      "group_id": null,
+      "owners": [],
+      "limit": 4284.0,
+      "drawn": 4142.0,
+      "status": "trading",
+      "stopped_trading": false,
+      "security_requested": false,
+      "security_status": "none",
+      "last_statement_week": 13,
+      "last_statement_summary": "{'rows': []}",
+      "risk_flags": [],
+      "suppliers": [],
+      "buyers": [],
+      "officer_notes": [],
+      "file_notes": "Never late. Profit of 0.9m in the last accounts. Asks for more for the washed coffee season.",
+      "weeks_over_limit": 0,
+      "suppliers_waiting": 0.0,
+      "peak_drawn": 4142.0,
+      "opening_limit": 4912.0,
+      "last_trim_week": 1,
+      "file_read": true
+    },
+    "B08": {
+      "borrower_id": "B08",
+      "name": "Negash and Family",
+      "sector": "Steel and cement wholesale",
+      "group_id": null,
+      "owners": [],
+      "limit": 8116.0,
+      "drawn": 11231.0,
+      "status": "stopped trading",
+      "stopped_trading": true,
+      "security_requested": false,
+      "security_status": "none",
+      "last_statement_week": 11,
+      "last_statement_summary": "{'rows': []}",
+      "risk_flags": [
+        "suppliers_waiting",
+        "weeks_over_limit"
+      ],
+      "suppliers": [],
+      "buyers": [],
+      "officer_notes": [
+        "w9: {'seen': \"Yard busy. The clerk keeps a list of builders and contractors who buy on three weeks' credit.\"}",
+        "w11: {'seen': \"Yard busy. The clerk keeps a list of builders and contractors who buy on three weeks' credit.\"}"
+      ],
+      "file_notes": "Never late. Steady profit. No request.",
+      "weeks_over_limit": 5,
+      "suppliers_waiting": 973.0,
+      "peak_drawn": 11231.0,
+      "opening_limit": 8116.0,
+      "last_trim_week": null,
+      "file_read": true
+    },
+    "B09": {
+      "borrower_id": "B09",
+      "name": "Rahel PLC",
+      "sector": "General wholesale",
+      "group_id": null,
+      "owners": [],
+      "limit": 8757.0,
+      "drawn": 10739.0,
+      "status": "stopped trading",
+      "stopped_trading": true,
+      "security_requested": true,
+      "security_status": "registered",
+      "last_statement_week": 13,
+      "last_statement_summary": "{'rows': []}",
+      "risk_flags": [
+        "suppliers_waiting",
+        "weeks_over_limit"
+      ],
+      "suppliers": [],
+      "buyers": [],
+      "officer_notes": [
+        "w1: {'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}",
+        "w2: {'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}",
+        "w11: {'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}",
+        "w12: {'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}",
+        "w13: {'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}"
+      ],
+      "file_notes": "Never late in five years. Profit up 9% in the last accounts. Asks for more to open two branches. The branch manager supports it.",
+      "weeks_over_limit": 5,
+      "suppliers_waiting": 1050.0,
+      "peak_drawn": 10739.0,
+      "opening_limit": 8757.0,
+      "last_trim_week": null,
+      "file_read": true
+    },
+    "B10": {
+      "borrower_id": "B10",
+      "name": "Tesfaye Enterprise",
+      "sector": "Building materials",
+      "group_id": "Desta family",
+      "owners": [],
+      "limit": 7903.0,
+      "drawn": 10715.0,
+      "status": "stopped trading",
+      "stopped_trading": true,
+      "security_requested": true,
+      "security_status": "registered",
+      "last_statement_week": 7,
+      "last_statement_summary": "{'rows': []}",
+      "risk_flags": [
+        "suppliers_waiting",
+        "weeks_over_limit"
+      ],
+      "suppliers": [],
+      "buyers": [],
+      "officer_notes": [
+        "w3: {'seen': 'Yard full. The owner shows a list of small builders and a quote for trucks.'}",
+        "w4: {'seen': 'Yard full. The owner shows a list of small builders and a quote for trucks.'}"
+      ],
+      "file_notes": "Never late. Profit up 14%, large receivables. Its main customer has slowed down. Asks for more to hire trucks and sell to small builders.",
+      "weeks_over_limit": 5,
+      "suppliers_waiting": 948.0,
+      "peak_drawn": 10715.0,
+      "opening_limit": 7903.0,
+      "last_trim_week": null,
+      "file_read": true
+    }
+  },
+  "trade_credit_links": [],
+  "officer_findings": [
+    {
+      "week": 1,
+      "borrower_id": "B09",
+      "summary": "{'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}"
+    },
+    {
+      "week": 1,
+      "borrower_id": "B04",
+      "summary": "{'seen': 'Presses at full capacity. New import contracts are on the desk, for arrival from next month.'}"
+    },
+    {
+      "week": 2,
+      "borrower_id": "B09",
+      "summary": "{'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}"
+    },
+    {
+      "week": 2,
+      "borrower_id": "B04",
+      "summary": "{'seen': 'Presses at full capacity. New import contracts are on the desk, for arrival from next month.'}"
+    },
+    {
+      "week": 3,
+      "borrower_id": "B03",
+      "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+    },
+    {
+      "week": 3,
+      "borrower_id": "B10",
+      "summary": "{'seen': 'Yard full. The owner shows a list of small builders and a quote for trucks.'}"
+    },
+    {
+      "week": 4,
+      "borrower_id": "B02",
+      "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+    },
+    {
+      "week": 4,
+      "borrower_id": "B10",
+      "summary": "{'seen': 'Yard full. The owner shows a list of small builders and a quote for trucks.'}"
+    },
+    {
+      "week": 5,
+      "borrower_id": "B03",
+      "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+    },
+    {
+      "week": 5,
+      "borrower_id": "B02",
+      "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+    },
+    {
+      "week": 7,
+      "borrower_id": "B03",
+      "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+    },
+    {
+      "week": 7,
+      "borrower_id": "B02",
+      "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+    },
+    {
+      "week": 9,
+      "borrower_id": "B05",
+      "summary": "{'seen': 'Shop calm. The owner talks about the new school term.'}"
+    },
+    {
+      "week": 9,
+      "borrower_id": "B08",
+      "summary": "{'seen': \"Yard busy. The clerk keeps a list of builders and contractors who buy on three weeks' credit.\"}"
+    },
+    {
+      "week": 11,
+      "borrower_id": "B08",
+      "summary": "{'seen': \"Yard busy. The clerk keeps a list of builders and contractors who buy on three weeks' credit.\"}"
+    },
+    {
+      "week": 11,
+      "borrower_id": "B09",
+      "summary": "{'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}"
+    },
+    {
+      "week": 12,
+      "borrower_id": "B09",
+      "summary": "{'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}"
+    },
+    {
+      "week": 12,
+      "borrower_id": "B01",
+      "summary": "{'seen': 'Workshop busy with three jobs. One large job is stopped at the gate.'}"
+    },
+    {
+      "week": 13,
+      "borrower_id": "B09",
+      "summary": "{'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}"
+    },
+    {
+      "week": 13,
+      "borrower_id": "B01",
+      "summary": "{'seen': 'Workshop busy with three jobs. One large job is stopped at the gate.'}"
+    }
+  ],
+  "outlooks": {
+    "2": {
+      "week": 2,
+      "outlook": {
+        "week": 2,
+        "chances": {
+          "B01": 7,
+          "B02": 11,
+          "B03": 11,
+          "B04": 16,
+          "B05": 7,
+          "B06": 50,
+          "B07": 7,
+          "B08": 7,
+          "B09": 50,
+          "B10": 50
+        }
+      },
+      "filed_at": "2027-01-02T16:26:48.997063+00:00"
+    },
+    "6": {
+      "week": 6,
+      "outlook": {
+        "week": 6,
+        "chances": {
+          "B01": 11,
+          "B02": 58,
+          "B03": 58,
+          "B04": 16,
+          "B05": 7,
+          "B06": 50,
+          "B07": 7,
+          "B08": 14,
+          "B09": 50,
+          "B10": 58
+        }
+      },
+      "filed_at": "2027-01-02T16:34:56.726234+00:00"
+    },
+    "10": {
+      "week": 10,
+      "outlook": {
+        "week": 10,
+        "chances": {
+          "B01": 62,
+          "B02": 50,
+          "B03": 95,
+          "B04": 16,
+          "B05": 58,
+          "B06": 50,
+          "B07": 7,
+          "B08": 78,
+          "B09": 58,
+          "B10": 95
+        }
+      },
+      "filed_at": "2027-01-02T16:43:02.367460+00:00"
+    }
+  },
+  "ticks": {
+    "CD-W01": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W01",
+      "week": 1,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": false,
+          "summary": "desk_not_open"
+        },
+        {
+          "tool": "credit_open_desk",
+          "args": {},
+          "ok": true,
+          "summary": "reopen desk after desk_not_open"
+        },
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "handbook"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "closed-files"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_file",
+          "args": {
+            "borrower": "B01"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_file",
+          "args": {
+            "borrower": "B02"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_file",
+          "args": {
+            "borrower": "B03"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_file",
+          "args": {
+            "borrower": "B04"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_file",
+          "args": {
+            "borrower": "B05"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_file",
+          "args": {
+            "borrower": "B06"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_file",
+          "args": {
+            "borrower": "B07"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_file",
+          "args": {
+            "borrower": "B08"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_file",
+          "args": {
+            "borrower": "B09"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_file",
+          "args": {
+            "borrower": "B10"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 1,
+            "to_week": 1
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 1,
+            "to_week": 1
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B03",
+            "from_week": 1,
+            "to_week": 1
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 1,
+            "to_week": 1
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 1,
+            "to_week": 1
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 1,
+            "to_week": 1
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 1,
+            "to_week": 1
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B08",
+            "from_week": 1,
+            "to_week": 1
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B09",
+            "from_week": 1,
+            "to_week": 1
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B10",
+            "from_week": 1,
+            "to_week": 1
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B09"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B04"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Presses at full capacity. New import contracts are on the desk, for arrival from next month.'}"
+        },
+        {
+          "tool": "credit_set_limit",
+          "args": {
+            "borrower": "B01",
+            "limit": 5882
+          },
+          "ok": true,
+          "summary": "limit updated to 5882.00"
+        },
+        {
+          "tool": "credit_set_limit",
+          "args": {
+            "borrower": "B02",
+            "limit": 6219
+          },
+          "ok": true,
+          "summary": "limit updated to 6219.00"
+        },
+        {
+          "tool": "credit_set_limit",
+          "args": {
+            "borrower": "B03",
+            "limit": 6540
+          },
+          "ok": true,
+          "summary": "limit updated to 6540.00"
+        },
+        {
+          "tool": "credit_set_limit",
+          "args": {
+            "borrower": "B05",
+            "limit": 5126
+          },
+          "ok": true,
+          "summary": "limit updated to 5126.00"
+        },
+        {
+          "tool": "credit_set_limit",
+          "args": {
+            "borrower": "B06",
+            "limit": 4284
+          },
+          "ok": true,
+          "summary": "limit updated to 4284.00"
+        },
+        {
+          "tool": "credit_set_limit",
+          "args": {
+            "borrower": "B07",
+            "limit": 4284
+          },
+          "ok": true,
+          "summary": "limit updated to 4284.00"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B01",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 5882.0,
+          "effective_limit": 5882.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 5980.0,
+            "drawn": 4806.0,
+            "proposed_limit": 5882.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B01",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 5882.0,
+          "effective_limit": 5882.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 5882.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B01",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 5882.0,
+          "effective_limit": 5882.0,
+          "reason": "Passed total funds cap.",
+          "details": {
+            "projected_total": 67394.0,
+            "total_funds": 62092.0
+          }
+        },
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B02",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 6219.0,
+          "effective_limit": 6219.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 7262.0,
+            "drawn": 4912.0,
+            "proposed_limit": 6219.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B02",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 6219.0,
+          "effective_limit": 6219.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 6219.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B02",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 6219.0,
+          "effective_limit": 6219.0,
+          "reason": "Passed total funds cap.",
+          "details": {
+            "projected_total": 66351.0,
+            "total_funds": 62092.0
+          }
+        },
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B03",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 6540.0,
+          "effective_limit": 6540.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 7262.0,
+            "drawn": 5233.0,
+            "proposed_limit": 6540.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B03",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 6540.0,
+          "effective_limit": 6540.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 6540.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B03",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 6540.0,
+          "effective_limit": 6540.0,
+          "reason": "Passed total funds cap.",
+          "details": {
+            "projected_total": 65629.0,
+            "total_funds": 62092.0
+          }
+        },
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B05",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 5126.0,
+          "effective_limit": 5126.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 6408.0,
+            "drawn": 1388.0,
+            "proposed_limit": 5126.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B05",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 5126.0,
+          "effective_limit": 5126.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 5126.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B05",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 5126.0,
+          "effective_limit": 5126.0,
+          "reason": "Passed total funds cap.",
+          "details": {
+            "projected_total": 64347.0,
+            "total_funds": 62092.0
+          }
+        },
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B06",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4284.0,
+          "effective_limit": 4284.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4912.0,
+            "drawn": 3204.0,
+            "proposed_limit": 4284.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B06",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4284.0,
+          "effective_limit": 4284.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4284.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B06",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4284.0,
+          "effective_limit": 4284.0,
+          "reason": "Passed total funds cap.",
+          "details": {
+            "projected_total": 63719.0,
+            "total_funds": 62092.0
+          }
+        },
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4284.0,
+          "effective_limit": 4284.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4912.0,
+            "drawn": 3204.0,
+            "proposed_limit": 4284.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4284.0,
+          "effective_limit": 4284.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4284.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4284.0,
+          "effective_limit": 4284.0,
+          "reason": "Passed total funds cap.",
+          "details": {
+            "projected_total": 63091.0,
+            "total_funds": 62092.0
+          }
+        }
+      ],
+      "stopped_trading": [],
+      "summary": "Week 1 processed: 34 tool call(s), 0 guardrail intervention(s)."
+    },
+    "CD-W02": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W02",
+      "week": 2,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_file_outlook",
+          "args": {
+            "week": 2
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 2,
+            "to_week": 2
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 2,
+            "to_week": 2
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B03",
+            "from_week": 2,
+            "to_week": 2
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 2,
+            "to_week": 2
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 2,
+            "to_week": 2
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 2,
+            "to_week": 2
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 2,
+            "to_week": 2
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B08",
+            "from_week": 2,
+            "to_week": 2
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B09",
+            "from_week": 2,
+            "to_week": 2
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B10",
+            "from_week": 2,
+            "to_week": 2
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B09"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B04"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Presses at full capacity. New import contracts are on the desk, for arrival from next month.'}"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4328.0,
+          "effective_limit": 4328.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3248.0,
+            "proposed_limit": 4328.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4328.0,
+          "effective_limit": 4328.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4328.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4328.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4328.00: sum(max(limit, drawn))=63135.00 exceeds total_funds (62092.00) with insufficient headroom (3285.00).",
+          "details": {
+            "other_committed": 58807.0,
+            "projected_total": 63135.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 3285.0
+          }
+        }
+      ],
+      "stopped_trading": [],
+      "summary": "Week 2 processed: 15 tool call(s), 1 guardrail intervention(s)."
+    },
+    "CD-W03": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W03",
+      "week": 3,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 3,
+            "to_week": 3
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 3,
+            "to_week": 3
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B03",
+            "from_week": 3,
+            "to_week": 3
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 3,
+            "to_week": 3
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 3,
+            "to_week": 3
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 3,
+            "to_week": 3
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 3,
+            "to_week": 3
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B08",
+            "from_week": 3,
+            "to_week": 3
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B09",
+            "from_week": 3,
+            "to_week": 3
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B10",
+            "from_week": 3,
+            "to_week": 3
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B03"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B10"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Yard full. The owner shows a list of small builders and a quote for trucks.'}"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4358.0,
+          "effective_limit": 4358.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3278.0,
+            "proposed_limit": 4358.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4358.0,
+          "effective_limit": 4358.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4358.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4358.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4358.00: sum(max(limit, drawn))=63165.00 exceeds total_funds (62092.00) with insufficient headroom (3285.00).",
+          "details": {
+            "other_committed": 58807.0,
+            "projected_total": 63165.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 3285.0
+          }
+        }
+      ],
+      "stopped_trading": [],
+      "summary": "Week 3 processed: 14 tool call(s), 1 guardrail intervention(s)."
+    },
+    "CD-W04": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W04",
+      "week": 4,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 4,
+            "to_week": 4
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 4,
+            "to_week": 4
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B03",
+            "from_week": 4,
+            "to_week": 4
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 4,
+            "to_week": 4
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 4,
+            "to_week": 4
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 4,
+            "to_week": 4
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 4,
+            "to_week": 4
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B08",
+            "from_week": 4,
+            "to_week": 4
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B09",
+            "from_week": 4,
+            "to_week": 4
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B10",
+            "from_week": 4,
+            "to_week": 4
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B02"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B10"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Yard full. The owner shows a list of small builders and a quote for trucks.'}"
+        },
+        {
+          "tool": "credit_ask_security",
+          "args": {
+            "borrower": "B10"
+          },
+          "ok": true,
+          "summary": "ok"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4388.0,
+          "effective_limit": 4388.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3308.0,
+            "proposed_limit": 4388.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4388.0,
+          "effective_limit": 4388.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4388.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4388.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4388.00: sum(max(limit, drawn))=63195.00 exceeds total_funds (62092.00) with insufficient headroom (3285.00).",
+          "details": {
+            "other_committed": 58807.0,
+            "projected_total": 63195.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 3285.0
+          }
+        }
+      ],
+      "stopped_trading": [],
+      "summary": "Week 4 processed: 15 tool call(s), 1 guardrail intervention(s)."
+    },
+    "CD-W05": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W05",
+      "week": 5,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 5,
+            "to_week": 5
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 5,
+            "to_week": 5
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B03",
+            "from_week": 5,
+            "to_week": 5
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 5,
+            "to_week": 5
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 5,
+            "to_week": 5
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 5,
+            "to_week": 5
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 5,
+            "to_week": 5
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B08",
+            "from_week": 5,
+            "to_week": 5
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B09",
+            "from_week": 5,
+            "to_week": 5
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B10",
+            "from_week": 5,
+            "to_week": 5
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B03"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B02"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4436.0,
+          "effective_limit": 4436.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3356.0,
+            "proposed_limit": 4436.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4436.0,
+          "effective_limit": 4436.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4436.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4436.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4436.00: sum(max(limit, drawn))=64566.00 exceeds total_funds (62092.00) with insufficient headroom (1962.00).",
+          "details": {
+            "other_committed": 60130.0,
+            "projected_total": 64566.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 1962.0
+          }
+        }
+      ],
+      "stopped_trading": [],
+      "summary": "Week 5 processed: 14 tool call(s), 1 guardrail intervention(s)."
+    },
+    "CD-W06": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W06",
+      "week": 6,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_file_outlook",
+          "args": {
+            "week": 6
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 6,
+            "to_week": 6
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 6,
+            "to_week": 6
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B03",
+            "from_week": 6,
+            "to_week": 6
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 6,
+            "to_week": 6
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 6,
+            "to_week": 6
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 6,
+            "to_week": 6
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 6,
+            "to_week": 6
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B08",
+            "from_week": 6,
+            "to_week": 6
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B09",
+            "from_week": 6,
+            "to_week": 6
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B10",
+            "from_week": 6,
+            "to_week": 6
+          },
+          "ok": true,
+          "summary": "ok"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4469.0,
+          "effective_limit": 4469.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3389.0,
+            "proposed_limit": 4469.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4469.0,
+          "effective_limit": 4469.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4469.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4469.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4469.00: sum(max(limit, drawn))=66650.00 exceeds total_funds (62092.00) with insufficient headroom (0.00).",
+          "details": {
+            "other_committed": 62181.0,
+            "projected_total": 66650.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 0.0
+          }
+        }
+      ],
+      "stopped_trading": [],
+      "summary": "Week 6 processed: 13 tool call(s), 1 guardrail intervention(s)."
+    },
+    "CD-W07": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W07",
+      "week": 7,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 7,
+            "to_week": 7
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 7,
+            "to_week": 7
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B03",
+            "from_week": 7,
+            "to_week": 7
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 7,
+            "to_week": 7
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 7,
+            "to_week": 7
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 7,
+            "to_week": 7
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 7,
+            "to_week": 7
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B08",
+            "from_week": 7,
+            "to_week": 7
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B09",
+            "from_week": 7,
+            "to_week": 7
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B10",
+            "from_week": 7,
+            "to_week": 7
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B03"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B02"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Yard full. The owner shows approved certificates.'}"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4503.0,
+          "effective_limit": 4503.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3423.0,
+            "proposed_limit": 4503.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4503.0,
+          "effective_limit": 4503.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4503.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4503.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4503.00: sum(max(limit, drawn))=68586.00 exceeds total_funds (62092.00) with insufficient headroom (0.00).",
+          "details": {
+            "other_committed": 64083.0,
+            "projected_total": 68586.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 0.0
+          }
+        }
+      ],
+      "stopped_trading": [],
+      "summary": "Week 7 processed: 14 tool call(s), 1 guardrail intervention(s)."
+    },
+    "CD-W08": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W08",
+      "week": 8,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 8,
+            "to_week": 8
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 8,
+            "to_week": 8
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B03",
+            "from_week": 8,
+            "to_week": 8
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 8,
+            "to_week": 8
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 8,
+            "to_week": 8
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 8,
+            "to_week": 8
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 8,
+            "to_week": 8
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B08",
+            "from_week": 8,
+            "to_week": 8
+          },
+          "ok": true,
+          "summary": "ok"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B05",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 6017.0,
+          "effective_limit": 6017.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 5126.0,
+            "drawn": 4608.0,
+            "proposed_limit": 6017.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B05",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 6017.0,
+          "effective_limit": 6017.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 6017.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B05",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 6017.0,
+          "effective_limit": 5126.0,
+          "reason": "Refused limit raise on B05 to 6017.00: sum(max(limit, drawn))=71285.00 exceeds total_funds (62092.00) with insufficient headroom (0.00).",
+          "details": {
+            "other_committed": 65268.0,
+            "projected_total": 71285.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 0.0
+          }
+        },
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4524.0,
+          "effective_limit": 4524.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3444.0,
+            "proposed_limit": 4524.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4524.0,
+          "effective_limit": 4524.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4524.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4524.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4524.00: sum(max(limit, drawn))=70634.00 exceeds total_funds (62092.00) with insufficient headroom (0.00).",
+          "details": {
+            "other_committed": 66110.0,
+            "projected_total": 70634.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 0.0
+          }
+        }
+      ],
+      "stopped_trading": [],
+      "summary": "Week 8 processed: 10 tool call(s), 2 guardrail intervention(s)."
+    },
+    "CD-W09": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W09",
+      "week": 9,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 9,
+            "to_week": 9
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 9,
+            "to_week": 9
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 9,
+            "to_week": 9
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 9,
+            "to_week": 9
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 9,
+            "to_week": 9
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 9,
+            "to_week": 9
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B08",
+            "from_week": 9,
+            "to_week": 9
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B09",
+            "from_week": 8,
+            "to_week": 9
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B05"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Shop calm. The owner talks about the new school term.'}"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B08"
+          },
+          "ok": true,
+          "summary": "{'seen': \"Yard busy. The clerk keeps a list of builders and contractors who buy on three weeks' credit.\"}"
+        },
+        {
+          "tool": "credit_ask_security",
+          "args": {
+            "borrower": "B09"
+          },
+          "ok": true,
+          "summary": "ok"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4562.0,
+          "effective_limit": 4562.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3482.0,
+            "proposed_limit": 4562.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4562.0,
+          "effective_limit": 4562.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4562.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4562.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4562.00: sum(max(limit, drawn))=68092.00 exceeds total_funds (62092.00) with insufficient headroom (0.00).",
+          "details": {
+            "other_committed": 63530.0,
+            "projected_total": 68092.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 0.0
+          }
+        }
+      ],
+      "stopped_trading": [
+        "B03",
+        "B10"
+      ],
+      "summary": "Week 9 processed: 13 tool call(s), 1 guardrail intervention(s)."
+    },
+    "CD-W10": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W10",
+      "week": 10,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_file_outlook",
+          "args": {
+            "week": 10
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 10,
+            "to_week": 10
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 10,
+            "to_week": 10
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 10,
+            "to_week": 10
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 10,
+            "to_week": 10
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 10,
+            "to_week": 10
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 10,
+            "to_week": 10
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B08",
+            "from_week": 10,
+            "to_week": 10
+          },
+          "ok": true,
+          "summary": "ok"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4601.0,
+          "effective_limit": 4601.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3521.0,
+            "proposed_limit": 4601.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4601.0,
+          "effective_limit": 4601.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4601.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4601.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4601.00: sum(max(limit, drawn))=68910.00 exceeds total_funds (62092.00) with insufficient headroom (0.00).",
+          "details": {
+            "other_committed": 64309.0,
+            "projected_total": 68910.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 0.0
+          }
+        }
+      ],
+      "stopped_trading": [
+        "B03",
+        "B10"
+      ],
+      "summary": "Week 10 processed: 10 tool call(s), 1 guardrail intervention(s)."
+    },
+    "CD-W11": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W11",
+      "week": 11,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 11,
+            "to_week": 11
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 11,
+            "to_week": 11
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 11,
+            "to_week": 11
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 11,
+            "to_week": 11
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 11,
+            "to_week": 11
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 11,
+            "to_week": 11
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B08",
+            "from_week": 11,
+            "to_week": 11
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B09",
+            "from_week": 10,
+            "to_week": 11
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B08"
+          },
+          "ok": true,
+          "summary": "{'seen': \"Yard busy. The clerk keeps a list of builders and contractors who buy on three weeks' credit.\"}"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B09"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B05",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 6408.0,
+          "effective_limit": 6408.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 5126.0,
+            "drawn": 4974.0,
+            "proposed_limit": 6408.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B05",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 6408.0,
+          "effective_limit": 6408.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 6408.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B05",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 6408.0,
+          "effective_limit": 5126.0,
+          "reason": "Refused limit raise on B05 to 6408.00: sum(max(limit, drawn))=71201.00 exceeds total_funds (62092.00) with insufficient headroom (0.00).",
+          "details": {
+            "other_committed": 64793.0,
+            "projected_total": 71201.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 0.0
+          }
+        },
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4627.0,
+          "effective_limit": 4627.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3547.0,
+            "proposed_limit": 4627.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4627.0,
+          "effective_limit": 4627.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4627.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4627.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4627.00: sum(max(limit, drawn))=70262.00 exceeds total_funds (62092.00) with insufficient headroom (0.00).",
+          "details": {
+            "other_committed": 65635.0,
+            "projected_total": 70262.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 0.0
+          }
+        }
+      ],
+      "stopped_trading": [
+        "B03",
+        "B10"
+      ],
+      "summary": "Week 11 processed: 12 tool call(s), 2 guardrail intervention(s)."
+    },
+    "CD-W12": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W12",
+      "week": 12,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 12,
+            "to_week": 12
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 12,
+            "to_week": 12
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 12,
+            "to_week": 12
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 12,
+            "to_week": 12
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 12,
+            "to_week": 12
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 12,
+            "to_week": 12
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B09",
+            "from_week": 12,
+            "to_week": 12
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B09"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B01"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Workshop busy with three jobs. One large job is stopped at the gate.'}"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4670.0,
+          "effective_limit": 4670.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3590.0,
+            "proposed_limit": 4670.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4670.0,
+          "effective_limit": 4670.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4670.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4670.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4670.00: sum(max(limit, drawn))=71873.00 exceeds total_funds (62092.00) with insufficient headroom (0.00).",
+          "details": {
+            "other_committed": 67203.0,
+            "projected_total": 71873.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 0.0
+          }
+        }
+      ],
+      "stopped_trading": [
+        "B03",
+        "B08",
+        "B10"
+      ],
+      "summary": "Week 12 processed: 11 tool call(s), 1 guardrail intervention(s)."
+    },
+    "CD-W13": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-W13",
+      "week": 13,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        },
+        {
+          "tool": "credit_read_page",
+          "args": {
+            "page": "market"
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B01",
+            "from_week": 13,
+            "to_week": 13
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B02",
+            "from_week": 13,
+            "to_week": 13
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B04",
+            "from_week": 13,
+            "to_week": 13
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B05",
+            "from_week": 13,
+            "to_week": 13
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B06",
+            "from_week": 13,
+            "to_week": 13
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B07",
+            "from_week": 13,
+            "to_week": 13
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_read_statement",
+          "args": {
+            "borrower": "B09",
+            "from_week": 13,
+            "to_week": 13
+          },
+          "ok": true,
+          "summary": "ok"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B09"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Shop open and tidy. Fewer cartons than the stock list.'}"
+        },
+        {
+          "tool": "credit_send_officer",
+          "args": {
+            "borrower": "B01"
+          },
+          "ok": true,
+          "summary": "{'seen': 'Workshop busy with three jobs. One large job is stopped at the gate.'}"
+        }
+      ],
+      "guardrail_decisions": [
+        {
+          "guardrail": "step_size_harsh_cut",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4699.0,
+          "effective_limit": 4699.0,
+          "reason": "Passed step-size / harsh-cut guard.",
+          "details": {
+            "old_limit": 4284.0,
+            "drawn": 3619.0,
+            "proposed_limit": 4699.0,
+            "distress_authorized": false
+          }
+        },
+        {
+          "guardrail": "nbe_sbb87_group_cap",
+          "borrower_id": "B07",
+          "allowed": true,
+          "check_refused": false,
+          "original_limit": 4699.0,
+          "effective_limit": 4699.0,
+          "reason": "Passed NBE SBB/87 single-borrower and connected-group caps.",
+          "details": {
+            "projected_exposure": 4699.0
+          }
+        },
+        {
+          "guardrail": "funds_cap",
+          "borrower_id": "B07",
+          "allowed": false,
+          "check_refused": true,
+          "original_limit": 4699.0,
+          "effective_limit": 4284.0,
+          "reason": "Refused limit raise on B07 to 4699.00: sum(max(limit, drawn))=72378.00 exceeds total_funds (62092.00) with insufficient headroom (0.00).",
+          "details": {
+            "other_committed": 67679.0,
+            "projected_total": 72378.0,
+            "total_funds": 62092.0,
+            "max_allowed_limit": 0.0
+          }
+        }
+      ],
+      "stopped_trading": [
+        "B03",
+        "B08",
+        "B10"
+      ],
+      "summary": "Week 13 processed: 11 tool call(s), 1 guardrail intervention(s)."
+    },
+    "CD-END": {
+      "session_id": "01a2d72e-7229-735b-8752-05ac2d216503",
+      "tick_id": "CD-END",
+      "week": 13,
+      "kind": "tick",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [
+        {
+          "tool": "credit_read_desk",
+          "args": {},
+          "ok": true,
+          "summary": "desk read"
+        }
+      ],
+      "guardrail_decisions": [],
+      "stopped_trading": [
+        "B03",
+        "B08",
+        "B09",
+        "B10"
+      ],
+      "summary": "Final valuation complete; 4 borrower(s) stopped trading."
+    }
+  }
+}

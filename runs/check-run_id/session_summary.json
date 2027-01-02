@@ -1,0 +1,42 @@
+{
+  "session_id": "check-run_id",
+  "run_id": "check-run_id",
+  "mode": "practice",
+  "state": "stopped",
+  "started_at": "2027-01-02T07:00:29.948983+00:00",
+  "stopped_at": "2027-01-02T07:00:35.026760+00:00",
+  "trace_id": "c284ea493a492afb99025dba141f5849",
+  "trace_url": null,
+  "snapshot": {
+    "session_id": "check-run_id",
+    "run_id": "check-run_id",
+    "mode": "practice",
+    "state": "stopped",
+    "current_week": 0,
+    "total_funds": 0.0,
+    "total_exposure": 0,
+    "borrower_count": 0,
+    "processed_ticks": 1,
+    "outlooks_filed": [],
+    "stopped_trading": [],
+    "desk_opened": false
+  },
+  "borrowers": {},
+  "trade_credit_links": [],
+  "officer_findings": [],
+  "outlooks": {},
+  "ticks": {
+    "check-event_id": {
+      "session_id": "check-run_id",
+      "tick_id": "check-event_id",
+      "week": 0,
+      "kind": "check-kind",
+      "status": "handled",
+      "cached": false,
+      "actions_taken": [],
+      "guardrail_decisions": [],
+      "stopped_trading": [],
+      "summary": "Tick accepted; no live Credit Desk session."
+    }
+  }
+}

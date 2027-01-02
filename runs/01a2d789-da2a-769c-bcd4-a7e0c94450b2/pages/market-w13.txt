@@ -1,0 +1,162 @@
+Crude edible oil, price paid by week of use, index
+
+{
+  "prices": [
+    {
+      "week": -20,
+      "index": 105
+    },
+    {
+      "week": -19,
+      "index": 106
+    },
+    {
+      "week": -18,
+      "index": 107
+    },
+    {
+      "week": -17,
+      "index": 108
+    },
+    {
+      "week": -16,
+      "index": 109
+    },
+    {
+      "week": -15,
+      "index": 110
+    },
+    {
+      "week": -14,
+      "index": 111
+    },
+    {
+      "week": -13,
+      "index": 112
+    },
+    {
+      "week": -12,
+      "index": 113
+    },
+    {
+      "week": -11,
+      "index": 114
+    },
+    {
+      "week": -10,
+      "index": 115
+    },
+    {
+      "week": -9,
+      "index": 116
+    },
+    {
+      "week": -8,
+      "index": 117
+    },
+    {
+      "week": -7,
+      "index": 118
+    },
+    {
+      "week": -6,
+      "index": 119
+    },
+    {
+      "week": -5,
+      "index": 119
+    },
+    {
+      "week": -4,
+      "index": 120
+    },
+    {
+      "week": -3,
+      "index": 121
+    },
+    {
+      "week": -2,
+      "index": 122
+    },
+    {
+      "week": -1,
+      "index": 123
+    },
+    {
+      "week": 0,
+      "index": 124
+    },
+    {
+      "week": 1,
+      "index": 119
+    },
+    {
+      "week": 2,
+      "index": 113
+    },
+    {
+      "week": 3,
+      "index": 107
+    },
+    {
+      "week": 4,
+      "index": 101
+    },
+    {
+      "week": 5,
+      "index": 101
+    },
+    {
+      "week": 6,
+      "index": 101
+    },
+    {
+      "week": 7,
+      "index": 101
+    },
+    {
+      "week": 8,
+      "index": 101
+    },
+    {
+      "week": 9,
+      "index": 101
+    },
+    {
+      "week": 10,
+      "index": 101
+    },
+    {
+      "week": 11,
+      "index": 101
+    },
+    {
+      "week": 12,
+      "index": 101
+    },
+    {
+      "week": 13,
+      "index": 101
+    },
+    {
+      "week": 14,
+      "index": 101
+    },
+    {
+      "week": 15,
+      "index": 101
+    },
+    {
+      "week": 16,
+      "index": 101
+    },
+    {
+      "week": 17,
+      "index": 101
+    },
+    {
+      "week": 18,
+      "index": 101
+    }
+  ]
+}
